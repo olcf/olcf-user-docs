@@ -1,0 +1,131 @@
+Quickstart
+==========
+
+.. note::
+
+   The NWChem quickstart group was skipped in the latest test-suite run.
+   Its command/output excerpts below are retained from a previous run.
+
+A first repository, one step at a time: create it, attach metadata by hand
+and with a plugin, search it, and check it. Each step links to the page that
+covers it in full.
+
+It assumes FAE is installed (see :doc:`installation`).
+
+Set Up FAE
+----------
+
+Run ``fae setup`` once after installing:
+
+.. code-block:: console
+
+   $ fae setup
+
+This creates your global configuration in ``~/.fae-global`` and adds tab
+completion to your shell. It also starts FAE's optional background daemon,
+which is not needed for anything in this guide. More: :ref:`installation-setup`.
+
+Initialize a Repository
+-----------------------
+
+FAE stores metadata in a ``.fae`` directory at the top of the directory tree
+it describes. Create one in your project directory:
+
+.. code-block:: console
+
+   $ cd /path/to/project
+
+.. include:: ../api/snippets/plugin_ingest/test_19_1.rst
+
+``fae init`` prints nothing when it succeeds. Every file under
+``/path/to/project`` can now carry metadata. The examples below use two
+NWChem input files in this directory, ``water.nw`` and ``methane.nw``. More:
+:doc:`concepts`.
+
+Setting Metadata
+----------------
+
+Assign metadata to a file with ``set``, one key and its value per command.
+Put the whole assignment in single quotes, so the shell passes it to FAE
+unchanged:
+
+.. include:: ../api/snippets/plugin_ingest/test_19_2.rst
+
+Dots in a key create nested objects, so ``conditions.temperature`` is the key
+``temperature`` inside the object ``conditions``. More, including how values
+are typed: :ref:`setting-metadata`.
+
+Retrieving Metadata
+-------------------
+
+``get`` with no key, as above, prints a file's whole document. Name a key to
+print only that part:
+
+.. include:: ../api/snippets/plugin_ingest/test_19_3.rst
+
+More: :ref:`getting-metadata`.
+
+Extracting Metadata With a Plugin
+---------------------------------
+
+Plugins extract metadata from files automatically. They are installed per
+repository, from inside it. Here, the NWChem plugin is cloned next to the
+project directory:
+
+.. code-block:: console
+
+   $ git clone https://code.ornl.gov/dlsw/fae/ingestion-plugins/nwchem.git ../nwchem
+
+.. note::
+
+   **Unverified example.** The clone needs ``code.ornl.gov`` credentials, so it could not be run
+   here. The install and ingest steps below come from the test suite.
+
+and installed from that local copy:
+
+.. include:: ../api/snippets/plugin_ingest/test_19_5.rst
+
+Then ingest every file in the project; ``-r`` goes before the command. FAE
+finds the plugin that handles ``.nw`` files, runs it on each, and attaches
+what it extracts:
+
+.. include:: ../api/snippets/plugin_ingest/test_19_9.rst
+
+The plugin's metadata is stored under its own key, ``nwchem``, alongside the
+keys you set by hand, which are kept:
+
+.. include:: ../api/snippets/plugin_ingest/test_19_8.rst
+
+More, including ingesting one file, trusting plugins and writing your own:
+:doc:`custom_plugins`.
+
+Finding Files
+-------------
+
+Search metadata with ``find``. It prints the path of every file whose metadata
+matches the query. Quote the query in single quotes, and put ``-r`` before
+``find`` to search everything under the path:
+
+.. include:: ../api/snippets/plugin_ingest/test_19_10.rst
+
+More, including the order of results and piping them into other commands:
+:ref:`finding-metadata`.
+
+Checking the Repository
+-----------------------
+
+``fae status`` summarizes the repository: where it is, how it is shared, how
+many files are tracked, and the state of the daemon and the search cache:
+
+.. include:: ../api/snippets/plugin_ingest/test_19_13.rst
+
+Here the daemon is ``STOPPED`` because it was turned off for this run; nothing
+in this guide needs it. More: :doc:`status`.
+
+See Also
+--------
+
+* :doc:`basic_usage`: every metadata command in use
+* :doc:`concepts`: how FAE is organised
+* :doc:`custom_plugins`: plugins and ingest
+* :doc:`../api/find/index`: the query language

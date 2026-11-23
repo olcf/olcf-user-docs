@@ -1,0 +1,6 @@
+Without binding, separate [] iterations match independently
+
+.. code-block:: console
+
+   $ fae "file3.json" find 'items[].color=="red" and items[].size==20'
+   file3.json

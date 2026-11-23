@@ -1,0 +1,172 @@
+.. _examples_mv_group_24:
+
+Moves While the Shard Count Grows
+=================================
+
+A repository starts with one shard per store and doubles it on its own once
+it fills, rewriting the shards while other users keep working. Here user A
+adds files in bulk until every store has grown from 1 to 8 shards, while user
+B renames tagged files with plain mv the whole time and the daemon follows
+each move.
+
+DESIGN DECISIONS:
+
+- Growth is online: nobody has to stop moving files for it to happen
+- A move that lands while the shards move is followed like any other: the
+  metadata is found at the new name, and the old name is no longer tracked
+
+- A renamed path usually routes to a different shard than the old one, so
+  the move rewrites two shards; neither may lose the entry or keep it twice
+
+- The metadata that follows a file is that file's, never a neighbour's
+
+
+.. _example_mv_test_24_1:
+
+The repository started at one shard
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Seeded just under the first threshold, every store is still a single shard
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_1``.
+
+
+.. _example_mv_test_24_2:
+
+Every store grew to 8 shards
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+User A's bulk batches doubled each store three times while user B worked
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_2``.
+
+
+.. _example_mv_test_24_3:
+
+User B was working throughout the growth
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A waited after each batch for a B command begun during the growth, so B's commands ran across every split
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_3``.
+
+
+.. _example_mv_test_24_4:
+
+Every one of user A's bulk commands succeeded
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The command that trips the threshold pays for the split, and still exits 0
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_4``.
+
+
+.. _example_mv_test_24_5:
+
+Every one of user B's commands succeeded
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No command of B's failed, crashed or read a wrong value while the shards moved
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_5``.
+
+
+.. _example_mv_test_24_6:
+
+Every entry is in the right shard, once
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each store's entries sit in the shard their key routes to, none twice, none orphaned, and no growth is left half done
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_6``.
+
+
+.. _example_mv_test_24_7:
+
+No staging files are left behind
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Every write that staged a shard published or removed it
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_7``.
+
+
+.. _example_mv_test_24_8:
+
+The seeded files kept their metadata
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All 900 files tagged before the growth still read seed=1
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_8``.
+
+
+.. _example_mv_test_24_9:
+
+The files that triggered the growth kept their metadata
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All 3300 files user A added read grown=1
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_9``.
+
+
+.. _example_mv_test_24_10:
+
+Every moved file kept its own metadata
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each of B's files is tracked once, at the name it ended with, carrying its own id
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_10``.
+
+
+.. _example_mv_test_24_11:
+
+Daemon alive after moves during shard growth
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Check the daemon is running
+
+**Command:**
+
+.. code-block:: console
+
+   $ fae daemon status
+   HEALTHY pid=1275571 version=3.7.2 global_state=~/.fae-global
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_11``.
+

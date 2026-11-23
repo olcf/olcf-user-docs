@@ -1,0 +1,7 @@
+Name binding [x] ensures same element satisfies both conditions
+
+.. code-block:: console
+
+   $ fae *.txt *.json find 'people[x].age>10 and people[x].age<30'
+   file1.txt
+   file3.json

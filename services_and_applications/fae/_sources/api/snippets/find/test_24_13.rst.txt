@@ -1,0 +1,7 @@
+Combine UTF-8 queries with OR
+
+.. code-block:: console
+
+   $ fae utf8_test_dir/*.txt find 'author=="张三" or author=="田中太郎"'
+   utf8_test_dir/chinese.txt
+   utf8_test_dir/japanese.txt

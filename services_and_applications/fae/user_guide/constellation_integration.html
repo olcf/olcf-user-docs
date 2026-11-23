@@ -1,0 +1,381 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constellation Integration &mdash; FAE Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/fae.css?v=34b4360e" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=486e5634"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            FAE
+              <img src="../_static/FAE_transparent_3.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="about.html#the-name">The Name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#data-lifecycle">Data Lifecycle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#project-goals">Project Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html#integration">Integration</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-from-pypi">Installation from PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-from-source">Installation from Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#verify-installation">Verify Installation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#setup-global-configuration-and-daemon">Setup Global Configuration and Daemon</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#initialize-a-repository">Initialize a Repository</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#check-the-status-of-the-repository">Check the status of the Repository</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#install-a-plugin">Install a Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#verify-plugin-installation">Verify Plugin Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#setting-metadata">Setting Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#retrieving-metadata">Retrieving Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#finding-files">Finding Files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="concepts.html">Core Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#decoupled-metadata">Decoupled Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#repository-structure">Repository Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#file-identification-and-tracking">File Identification and Tracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#background-daemon">Background Daemon</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#concurrency">Concurrency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#metadata-queries">Metadata Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#plugin-architecture">Plugin Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html#integration-with-olcf-ecosystem">Integration with OLCF Ecosystem</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#setting-metadata">Setting Metadata</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#simple-string-assignment">Simple String Assignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#nested-metadata">Nested Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#arrays-and-lists">Arrays and Lists</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#getting-metadata">Getting Metadata</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#single-values">Single Values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#all-metadata">All Metadata</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#removing-metadata">Removing Metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#finding-files-and-directories-matching-metadata">Finding Files and Directories Matching Metadata</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_usage.html#simple-equality-search">Simple Equality Search</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#sharing-a-repository">Sharing a Repository</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="custom_plugins.html">Plugins</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="custom_plugins.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_plugins.html#plugin-interface">Plugin Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_plugins.html#writing-a-plugin">Writing a Plugin</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="custom_plugins.html#the-executable">The Executable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_plugins.html#dependencies">Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="custom_plugins.html#installing-plugins">Installing Plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_plugins.html#using-plugins">Using Plugins</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="custom_plugins.html#basic-ingestion">Basic Ingestion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_plugins.html#specifying-a-plugin">Specifying a Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_plugins.html#applying-metadata-from-another-file">Applying Metadata from Another File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="custom_plugins.html#ingestion-behavior">Ingestion Behavior</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="custom_plugins.html#ai-driven-plugins">AI-Driven Plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_plugins.html#example-nwchem-plugin">Example: NWChem Plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="daemon.html">Background Daemon</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="daemon.html#why-a-background-daemon">Why a Background Daemon?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="daemon.html#how-it-works">How It Works</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="daemon.html#supported-events">Supported Events</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="daemon.html#daemon-lifecycle">Daemon Lifecycle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="daemon.html#setup">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="daemon.html#checking-status">Checking Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="daemon.html#stopping-the-daemon">Stopping the Daemon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="daemon.html#when-the-daemon-isn-t-running">When the Daemon Isn’t Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="daemon.html#limitations">Limitations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="daemon.html#file-identification">File Identification</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sharing.html">Sharing a Repository With a Group</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sharing.html#why-a-command-is-needed">Why a command is needed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sharing.html#the-sharing-policy">The sharing policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sharing.html#command-reference">Command reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sharing.html#checking-the-current-policy">Checking the current policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sharing.html#sharing-with-a-group">Sharing with a group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sharing.html#repairing-drift">Repairing drift</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sharing.html#stopping-sharing">Stopping sharing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sharing.html#scope-what-is-and-is-not-touched">Scope: what is and is not touched</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sharing.html#when-the-recorded-policy-no-longer-matches">When the recorded policy no longer matches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sharing.html#after-copying-or-cloning-a-repository">After copying or cloning a repository</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sharing.html#behavior-on-shared-filesystems">Behavior on shared filesystems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sharing.html#mode-reference">Mode reference</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/cli_reference.html#global-options">Global Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/cli_reference.html#commands">Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/operations.html">Operations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/operations.html#initialize-fae-repo">Initialize FAE Repo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/operations.html#status-of-fae-repo">Status of FAE Repo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/operations.html#fae-plugins">FAE Plugins</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api/metadata_operations.html">Metadata Operations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/metadata_operations.html#command-syntax">Command Syntax</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/configuration.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/configuration.html#cli-environment-variables">CLI Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/configuration.html#plugin-configuration">Plugin Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/configuration.html#storage-structure">Storage Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/configuration.html#local-repository-fae">Local Repository (<code class="docutils literal notranslate"><span class="pre">.fae/</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/configuration.html#global-configuration-fae-global">Global Configuration (<code class="docutils literal notranslate"><span class="pre">~/.fae-global/</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/configuration.html#metadata-file-format">Metadata File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/configuration.html#precedence">Precedence</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Roadmap</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#extended-attribute-xattr-file-tagging">Extended Attribute (xattr) File Tagging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#w3c-provenance-support">W3C Provenance Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#schema-validation">Schema Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html#known-limitations">Known Limitations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#parallel-filesystem-support">Parallel Filesystem Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#global-plugin-installation">Global Plugin Installation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">FAE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Constellation Integration</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/user_guide/constellation_integration.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="constellation-integration">
+<h1>Constellation Integration<a class="headerlink" href="#constellation-integration" title="Link to this heading"></a></h1>
+<p>FAE integrates with <a class="reference external" href="https://constellation.ornl.gov">Constellation</a>, the OLCF’s
+data publishing platform for curated scientific datasets.</p>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Constellation provides stable publication services for datasets generated on
+OLCF HPC systems, making them available to the broader scientific community.
+FAE enhances this by:</p>
+<ul class="simple">
+<li><p>Providing file-level metadata that complements Constellation’s dataset-level metadata</p></li>
+<li><p>Enabling metadata queries before downloading large datasets</p></li>
+<li><p>Preserving provenance information throughout the publication process</p></li>
+</ul>
+</section>
+<section id="publishing-workflow">
+<h2>Publishing Workflow<a class="headerlink" href="#publishing-workflow" title="Link to this heading"></a></h2>
+<section id="preparing-data-for-publication">
+<h3>Preparing Data for Publication<a class="headerlink" href="#preparing-data-for-publication" title="Link to this heading"></a></h3>
+<p>Before publishing to Constellation, ensure comprehensive metadata:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>Add<span class="w"> </span>publication<span class="w"> </span>metadata
+<span class="go">fae . -r set 'publication.status="ready"'</span>
+<span class="go">fae . -r set 'publication.license="CC-BY-4.0"'</span>
+<span class="go">fae . -r set 'publication.doi="pending"'</span>
+
+<span class="gp"># </span>Verify<span class="w"> </span>all<span class="w"> </span>files<span class="w"> </span>have<span class="w"> </span>required<span class="w"> </span>metadata
+<span class="go">fae . -r find 'not .author or not .date'</span>
+</pre></div>
+</div>
+</section>
+<section id="packaging-with-metadata">
+<h3>Packaging with Metadata<a class="headerlink" href="#packaging-with-metadata" title="Link to this heading"></a></h3>
+<p>Include the <code class="docutils literal notranslate"><span class="pre">.fae</span></code> repository when packaging datasets:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>Create<span class="w"> </span>dataset<span class="w"> </span>archive<span class="w"> </span>with<span class="w"> </span>metadata
+<span class="go">tar -cvf my_dataset.tar \</span>
+<span class="go">    data/ \</span>
+<span class="go">    .fae/ \</span>
+<span class="go">    README.md</span>
+
+<span class="gp"># </span>Or<span class="w"> </span>create<span class="w"> </span>separate<span class="w"> </span>metadata<span class="w"> </span>package
+<span class="go">tar -cvf my_dataset_metadata.tar .fae/</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="remote-metadata-queries">
+<h2>Remote Metadata Queries<a class="headerlink" href="#remote-metadata-queries" title="Link to this heading"></a></h2>
+<p>A key advantage of FAE is enabling metadata queries on remote datasets
+without downloading the full data.</p>
+<section id="the-problem">
+<h3>The Problem<a class="headerlink" href="#the-problem" title="Link to this heading"></a></h3>
+<p>Constellation datasets on Globus endpoints can be very large (terabytes to petabytes).
+Downloading entire datasets just to find specific files is impractical.</p>
+</section>
+<section id="the-solution">
+<h3>The Solution<a class="headerlink" href="#the-solution" title="Link to this heading"></a></h3>
+<p>If a .fae directory is present it can be downloaded and queried locally:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>Download<span class="w"> </span>just<span class="w"> </span>the<span class="w"> </span>metadata<span class="w"> </span><span class="o">(</span>megabytes<span class="w"> </span>instead<span class="w"> </span>of<span class="w"> </span>terabytes<span class="o">)</span>
+<span class="go">globus transfer &lt;endpoint&gt;:/dataset/.fae ~/local/.fae</span>
+
+<span class="gp"># </span>Query<span class="w"> </span><span class="k">for</span><span class="w"> </span>files<span class="w"> </span>of<span class="w"> </span>interest
+<span class="go">fae . find '.temperature &gt; 500 and .pressure &lt; 100'</span>
+
+<span class="gp"># </span>Now<span class="w"> </span>selectively<span class="w"> </span>download<span class="w"> </span>only<span class="w"> </span>needed<span class="w"> </span>files
+<span class="go">globus transfer &lt;endpoint&gt;:/dataset/file_001.h5 ~/local/</span>
+</pre></div>
+</div>
+<p>FAE’s <code class="docutils literal notranslate"><span class="pre">find</span></code> command works even when the referenced files don’t exist locally—it
+queries the metadata to return file paths that can then be selectively downloaded.</p>
+</section>
+<section id="metadata-search-example">
+<h3>Metadata Search Example<a class="headerlink" href="#metadata-search-example" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>Search<span class="w"> </span>published<span class="w"> </span>dataset<span class="w"> </span>metadata
+<span class="go">fae /path/to/downloaded/.fae find '.experiment.type == "neutron_diffraction"'</span>
+
+<span class="gp"># </span>Results<span class="w"> </span>show<span class="w"> </span>paths<span class="w"> </span>to<span class="w"> </span>files<span class="w"> </span>on<span class="w"> </span>Constellation
+<span class="gp"># </span>/data/experiments/nd_001.h5
+<span class="gp"># </span>/data/experiments/nd_002.h5
+<span class="gp"># </span>/data/experiments/nd_015.h5
+
+<span class="gp"># </span>Download<span class="w"> </span>only<span class="w"> </span>those<span class="w"> </span>specific<span class="w"> </span>files<span class="w"> </span>via<span class="w"> </span>Globus
+</pre></div>
+</div>
+</section>
+<section id="consistent-key-usage">
+<h3>Consistent Key Usage<a class="headerlink" href="#consistent-key-usage" title="Link to this heading"></a></h3>
+<p>Use consistent metadata keys across your dataset. FAE’s tab completion
+(populated from cached keys) helps maintain consistency:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>Good:<span class="w"> </span>consistent<span class="w"> </span>keys
+<span class="go">fae file1.h5 set 'experiment.temperature=300'</span>
+<span class="go">fae file2.h5 set 'experiment.temperature=350'</span>
+
+<span class="gp"># </span>Bad:<span class="w"> </span>inconsistent<span class="w"> </span>keys
+<span class="go">fae file1.h5 set 'experiment.temperature=300'</span>
+<span class="go">fae file2.h5 set 'exp.temp=350'  # Different key structure!</span>
+</pre></div>
+</div>
+</section>
+<section id="versioning-metadata">
+<h3>Versioning Metadata<a class="headerlink" href="#versioning-metadata" title="Link to this heading"></a></h3>
+<p>Since <code class="docutils literal notranslate"><span class="pre">.fae</span></code> contains plain text JSON, version it separately from large data:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git init</span>
+<span class="go">cd .fae</span>
+<span class="go">git add .</span>
+<span class="go">git commit -m "Initial metadata for dataset v1.0"</span>
+</pre></div>
+</div>
+<p>This allows tracking metadata evolution without versioning terabytes of data.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Oak Ridge National Laboratory.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

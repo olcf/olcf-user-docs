@@ -1,0 +1,299 @@
+/* ===========================
+   FAE Sphinx Theme Overrides
+   Target: sphinx_rtd_theme
+   =========================== */
+
+/* ---------- Brand Palette ---------- */
+:root {
+  --fae-gold: #F5C542;
+  --fae-gold-soft: #E0B63A;
+  --fae-gold-dark: #B8860B;      /* Readable on white */
+  --fae-gold-darker: #996F00;    /* Hover state on white */
+  --fae-black: #0D0D0D;
+  --fae-dark: #262626;
+  --fae-gray: #919191;           /* Higher contrast gray for nav links */
+  --fae-light-gray: #E0E0E0;
+  --fae-lighter-gray: #DBDBDB;
+}
+
+/* ============================================================
+   Sidebar / Navbar
+   ============================================================ */
+
+/* Base nav links */
+.wy-menu-vertical a {
+  color: var(--fae-gray);
+  text-decoration: none;
+}
+
+/* Hover / focus */
+.wy-menu-vertical a:hover,
+.wy-menu-vertical a:focus {
+  color: #55A5D9;
+  background-color: #111;
+}
+
+/* Active / current page + expanded parents */
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.toctree-l1.current > a,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l4.current > a {
+  color: var(--fae-gold);
+  font-weight: 600;
+  background-color: var(--fae-dark);
+  border-right: 3px solid var(--fae-gold);
+}
+
+/* Expanded ul border */
+.wy-menu-vertical li.current > ul {
+  border-left: 1px solid #6F6F6F;
+}
+
+/* Sidebar background */
+.wy-nav-side,
+.wy-side-nav-search {
+  background: var(--fae-black);
+}
+
+/* Sidebar search input */
+.wy-side-nav-search input[type="text"] {
+  border-radius: 6px;
+  border: 1px solid var(--fae-gold-dark);
+  background: #111;
+  color: #FFFFFF;
+}
+
+/* Sidebar search link */
+.wy-side-nav-search > a {
+  color: var(--fae-gold);
+}
+
+/* Logo blending fix */
+.wy-side-nav-search img {
+  background: transparent;
+  mix-blend-mode: lighten;
+}
+
+/* ============================================================
+   Content Area
+   ============================================================ */
+
+body {
+  background: #FFFFFF;
+  color: #333333;
+}
+
+.wy-nav-content {
+  max-width: 1000px;
+}
+
+/* Content area links */
+.wy-nav-content a,
+.rst-content a {
+  color: var(--fae-gold-dark);
+}
+
+.wy-nav-content a:hover,
+.rst-content a:hover {
+  color: var(--fae-gold-darker);
+}
+
+.wy-nav-content a:visited,
+.rst-content a:visited {
+  color: var(--fae-gold-dark);
+}
+
+/* TOC / inline links in content */
+.rst-content .toctree-wrapper a,
+.rst-content .contents a {
+  color: var(--fae-gold-dark);
+}
+
+.rst-content .toctree-wrapper a:visited,
+.rst-content .contents a:visited {
+  color: var(--fae-gold-dark);
+}
+
+/* ============================================================
+   Headings
+   ============================================================ */
+
+.rst-content h1,
+.rst-content h2,
+.rst-content h3,
+.rst-content h4 {
+  color: #222;
+}
+
+.rst-content h1 {
+  border-bottom: 2px solid var(--fae-light-gray);
+}
+
+/* ============================================================
+   Code Blocks
+   ============================================================ */
+
+/* ---------- Extended Code Palette ---------- */
+:root {
+  /* Code-specific colors (high contrast on charcoal) */
+  --code-blue: #A5D6FF;       /* Keywords - brightened */
+  --code-green: #A8D89F;      /* Strings */
+  --code-orange: #FFAB70;     /* Numbers */
+  --code-purple: #D9B3FF;     /* Functions - brightened */
+  --code-cyan: #7FDBCA;       /* Variables */
+  --code-yellow: #FFCC66;     /* Builtins */
+  --code-red: #FF7B72;        /* Errors */
+  --code-gray: #9E9E9E;       /* Comments */
+  --code-text: #E6E6E6;       /* Default text */
+}
+
+/* ---------- Base code block styling ---------- */
+.highlight,
+pre {
+  background: var(--fae-dark);
+  color: var(--code-text);
+  border-radius: 6px;
+}
+
+/* Inline code */
+.rst-content code {
+  background: var(--fae-dark);
+  border-radius: 4px;
+  padding: 2px 4px;
+  color: var(--code-text);
+}
+
+/* ---------- Generic Pygments tokens ---------- */
+.highlight .k  { color: var(--code-blue); }              /* Keywords */
+.highlight .kn { color: var(--code-blue); }              /* Keyword namespace (import, from) */
+.highlight .kp { color: var(--code-blue); }              /* Keyword pseudo */
+.highlight .kd { color: var(--code-blue); }              /* Keyword declaration (def, class) */
+.highlight .kc { color: var(--code-blue); }              /* Keyword constant (True, False, None) */
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sd { color: var(--code-green); }             /* Strings, docstrings */
+
+.highlight .m,
+.highlight .mi,
+.highlight .mf { color: var(--code-orange); }            /* Numbers */
+
+.highlight .nf { color: var(--code-purple); }            /* Function names */
+.highlight .nc { color: var(--code-purple); }            /* Class names */
+.highlight .nd { color: var(--code-purple); }            /* Decorators */
+
+.highlight .nv { color: var(--code-cyan); }              /* Variables */
+.highlight .nb { color: var(--code-yellow); }            /* Builtins (print, len, etc.) */
+.highlight .bp { color: var(--code-cyan); }              /* Builtin pseudo (self, cls) */
+.highlight .nn { color: var(--code-cyan); }              /* Namespace names (import targets) */
+.highlight .vm { color: var(--code-cyan); }              /* Magic variables (__name__, etc.) */
+.highlight .nt { color: var(--code-blue); }              /* Tag names */
+
+.highlight .o  { color: var(--code-text); }              /* Operators */
+.highlight .p  { color: var(--code-text); }              /* Punctuation */
+.highlight .n  { color: var(--code-text); }              /* Names */
+
+.highlight .c,
+.highlight .c1,
+.highlight .cm { color: var(--code-gray); font-style: italic; }  /* Comments */
+
+.highlight .err { color: var(--code-red); }              /* Errors */
+
+/* ---------- Bash-specific highlighting ---------- */
+.highlight-bash {
+  background: var(--fae-dark);
+  color: var(--code-text);
+  border-radius: 6px;
+  padding: 1em;
+  font-family: monospace;
+}
+
+.highlight-bash .nb { color: var(--code-yellow); font-weight: 600; }  /* Builtins: cd, echo */
+.highlight-bash .nv { color: var(--code-cyan); }                       /* Variables */
+.highlight-bash .s  { color: var(--code-green); }                      /* Strings */
+.highlight-bash .o  { color: var(--code-text); }                       /* Operators */
+.highlight-bash .c  { color: var(--code-gray); font-style: italic; }   /* Comments */
+
+/* ---------- Console / terminal blocks ---------- */
+.highlight-console {
+  background: var(--fae-dark);
+  color: var(--code-text);
+  border-radius: 6px;
+  padding: 1em;
+  font-family: monospace;
+}
+
+.highlight-console .gp  { color: var(--fae-gold); font-weight: 600; }  /* Prompt $ */
+.highlight-console .nb  { color: var(--code-yellow); font-weight: 600; } /* Commands */
+.highlight-console .go  { color: var(--code-text); }                   /* Output */
+.highlight-console .err { color: var(--code-red); font-weight: 600; }  /* Errors */
+.highlight-console .c1  { color: var(--code-gray); font-style: italic; }
+
+/* ---------- Python-specific highlighting ---------- */
+.highlight-python {
+  background: var(--fae-dark);
+  color: var(--code-text);
+  border-radius: 6px;
+  padding: 1em;
+  font-family: monospace;
+}
+
+.highlight-python .k,
+.highlight-python .kn,
+.highlight-python .kd { color: var(--code-blue); }       /* Keywords */
+.highlight-python .kc { color: var(--code-orange); }     /* True, False, None */
+.highlight-python .nf { color: var(--code-purple); }     /* Function names */
+.highlight-python .nc { color: var(--code-purple); }     /* Class names */
+.highlight-python .nd { color: var(--code-purple); }     /* Decorators */
+.highlight-python .nb { color: var(--code-yellow); }     /* Builtins */
+.highlight-python .bp { color: var(--code-cyan); }       /* self, cls */
+.highlight-python .s,
+.highlight-python .s1,
+.highlight-python .s2,
+.highlight-python .sd { color: var(--code-green); }      /* Strings */
+.highlight-python .mi,
+.highlight-python .mf { color: var(--code-orange); }     /* Numbers */
+.highlight-python .c,
+.highlight-python .c1,
+.highlight-python .cm { color: var(--code-gray); font-style: italic; }  /* Comments */
+.highlight-python .nn { color: var(--code-cyan); }       /* Module names (import json) */
+.highlight-python .vm { color: var(--code-cyan); }       /* Magic variables (__name__) */
+
+/* ============================================================
+   Tables
+   ============================================================ */
+
+.rst-content table.docutils {
+  border: none;
+}
+
+.rst-content table.docutils th {
+  background: #F7F7F7;
+  border-bottom: 2px solid var(--fae-light-gray);
+}
+
+.rst-content table.docutils td {
+  border-bottom: 1px solid var(--fae-light-gray);
+}
+
+/* ============================================================
+   Admonitions
+   ============================================================ */
+
+.rst-content .note {
+  border-left: 4px solid var(--fae-gold);
+}
+
+.rst-content .warning {
+  border-left: 4px solid #E5533D;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+footer {
+  color: #888;
+}
