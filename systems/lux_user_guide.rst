@@ -1390,6 +1390,8 @@ In the script, Slurm directives are preceded by ``#SBATCH``, making them appear 
 |   13 | Copy the output file to an appropriate location.                                                |
 +------+-------------------------------------------------------------------------------------------------+
 
+You can learn more about ``sbatch`` options on the `Sbatch Manual Page <https://slurm.schedmd.com/sbatch.html>`__.
+
 Example Compile and Run
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1411,21 +1413,26 @@ The following can run ``hello_jobstep``:
 .. code-block:: bash
 
     #!/bin/bash
-    #SBATCH --account stf007
+    #SBATCH --account <project>
     #SBATCH --time 05:00
     #SBATCH --partition batch
     #SBATCH --nodes 1
-    #SBATCH --gpus 8
+    #SBATCH --gpus-per-node 8
     #SBATCH --job-name hello_jobstep
     #SBATCH --output %j-%x.out
-    #SBATCH --error %j-%x.err
 
-    module load rocm
+    module load rocm/7.2.4
+    module load amd-llvm/7.2.4
     module load openmpi
 
+    export SLURM_UCX_PINNING_ENABLE=1
+    export SLURM_UCX_PINNING_ALLOW_TCP=1
     OMP_NUM_THREADS=1 srun -N1 -n4 -c32 -G8 --gpu-bind=closest ./hello_jobstep
 
+.. note::
 
+    Environment variables prefixed with ``SLURM_UCX_PINNING_`` control an OLCF-provided network pinning wrapper.
+    You can learn more about this by reading :ref:`lux_nic-pin`.
 
 .. _lux-interactive:
 
@@ -1526,6 +1533,11 @@ Check the `Slurm Man Pages <https://slurm.schedmd.com/man_index.html>`__ for a m
 
     Setting ``--threads-per-core`` > 1 on Lux will not have an effect and will result in submissions being rejected.
     The default is ``--threads-per-core=1`` because Lux does not have simultaneous multithreading (SMT) enabled, and values greater than 1 are invalid.
+
+.. note::
+
+    OLCF additionally provides a NIC pinning wrapper script controlled by environment variables prefixed with ``SLURM_UCX_PINNING_``.
+    You can learn more about this by reading :ref:`lux_nic-pin`.
 
 Slurm Environment Variables
 ---------------------------
@@ -2689,29 +2701,105 @@ And the same argument can be made for the other job steps.
     The ``sleep 3`` is needed to give Slurm sufficient time to launch each job step.
 
 
-.. todo: node map NIC map
 
-    NIC Mapping
-    ^^^^^^^^^^^
+NIC Mapping and Pinning
+-----------------------
 
-    As shown in the `Frontier Node Diagram
-    <https://docs.olcf.ornl.gov/_images/Frontier_Node_Diagram.jpg>`_, each of the 4
-    NICs on a compute node is connected to a specific MI355X, and each MI355X is
-    (in turn) connected to a specific NUMA domain - so each NUMA domain is
-    correlated to a specific NIC. By default, processes (e.g., MPI ranks) that are
-    mapped to CPU cores in a specific NUMA domain are mapped (by CrayMPICH) to the
-    NIC that is correlated to that NUMA domain.
+Each of the 8 NICs on a compute node is connected to a specific MI355X, and each MI355X is (in turn) connected to a specific NUMA domain.
+Therefore, each NUMA domain is correlated to a specific NIC.
+By default, processes (e.g. MPI ranks) that are mapped to CPU cores in a specific NUMA domain are not mapped to the NIC that is correlated to that NUMA domain.
 
-    .. note::
+.. warning::
 
-        If a user attempts to map a process to a set of cores that span more than 1
-        NUMA domain using the default NIC mapping, they will see an error such as
-        ``MPICH ERROR: Unable to use a NIC_POLICY of 'NUMA'. Rank 0 is not confined
-        to a single NUMA node.``. This is expected behavior for the default NIC
-        policy.
+    By default, ``UCX_NET_DEVICES`` is not set, and will be set to auto-discover.
 
-    The default behavior can be changed by using the ``MPICH_OFI_NIC_POLICY``
-    environment variable (see ``man mpi`` for available options).
+    This can lead to errors that appear as, but are not limited to, one of the following examples
+
+    .. code-block::
+
+        [lux129:237  :0]           ib_md.c:308  UCX  ERROR ibv_reg_mr(address=0x7f8f97600000, length=8388608, access=0xf) failed: Bad address
+        [lux129:237  :0]          ucp_mm.c:84   UCX  ERROR failed to register address 0x7f8f97600000 (rocm) length 8388608 on md[4]=bnxt_re0: Input/output error (md supports: host|rocm)
+
+        [lux451:130  :0]          select.c:721  UCX  ERROR   no auxiliary transport to <no debug data>: Unsupported operation
+        [lux451:00130] pml_ucx.c:439  Error: ucp_ep_create(proc=1) failed: Destination is unreachable
+
+    If you encounter an error like this, it is advised to utilize :ref:`lux_nic-pin` as part of your job submission script.
+
+Messages larger than ~1MiB benefit from pinning the Pollara 400GbE AI NICs.
+The nearest NIC to any given task shares the index of the nearest GPU, but with the naming scheme ``ionic_<index>``.
+E.g. if your task was assigned ``GPU 1 (Bus 19)``, ``rsmi1`` - then your nearest NIC is labelled ``ionic_1``.
+
+The minimal settings can be achieved through setting the following environment variable as such:
+
+.. code-block:: bash
+
+    # ":1" refers to the UCX port
+    UCX_NET_DEVICES=ionic_1:1
+
+    # and if you have e.g. GPU 2 in your allocation as well
+    UCX_NET_DEVICES=ionic_1:1,ionic_2:1
+
+.. _lux_nic-pin:
+
+OLCF NIC Pinning
+^^^^^^^^^^^^^^^^
+
+OLCF provides a convenient tool for automatically pinning a NIC to a task.
+This tool is included in every Slurm task and **does not require the loading of a module or invoking of a script**.
+The tool is accessible via environment variables as shown in the example below:
+
+.. code-block:: bash
+
+    #!/bin/bash
+
+    # OLCF's NIC pinning tool will not overwrite set UCX_NET_DEVICES.
+    unset UCX_NET_DEVICES   # the default set of devices needs to be cleared.
+    export SLURM_UCX_PINNING_ENABLE=1
+
+    # in case the above does not work alone, the next step for network devices is to provide the TCP device
+    export SLURM_UCX_PINNING_ALLOW_TCP=1
+
+Environment variables related to the tool are as follows
+
+.. list-table::
+    :header-rows: 1
+
+    * - Variable
+      - Input/Output
+      - Values
+      - Description
+    * - ``SLURM_UCX_PINNING_ENABLE``
+      - Input
+      - | ``0`` - False, default
+        | ``1`` - True
+      - Controls whether the NIC pinning tool takes any action.
+    * - ``SLURM_UCX_PINNING_ALLOW_TCP``
+      - Input
+      - | ``0`` - False, default
+        | ``1`` - True
+      - | Controls whether the tool additionally sets the ``ai<index>`` interface for TCP communications.
+        | This option may be helpful if you see UCX errors regarding "auxiliary transport"
+    * - ``SLURM_UCX_PINNING_VERBOSE``
+      - Input
+      - | ``0`` - False, default
+        | ``1`` - True
+      - Controls verbose output. When set, you will see
+    * - ``UCX_NET_DEVICES``
+      - Input + Output
+      - Any string, typically of format: ``^unwanted_device,device:1``
+      - | Input: Tells OLCF's pinning tool devices are already set, and nothing needs to be done.
+        | Output: The set of devices for a given task based on its resources assigned by Slurm.
+
+.. note::
+
+    PyTorch workloads should automatically use the set ``UCX_NET_DEVICES`` appropriately, with the exception that ``NCCL_SOCKET_IFNAME`` may need to be chosen.
+
+    Other RCCL-based workloads may need to have the following environment variables set on a per-task basis in order to achieve optimal results:
+
+    * ``NCCL_SOCKET_IFNAME`` - bringup environment variable for RCCL, IP initial exchanges.
+
+    * ``NCCL_IB_HCA`` - backend environment variable for RCCL, RDMA interface.
+
 
 
 Ensemble Jobs
@@ -2795,80 +2883,6 @@ Example:
 .. note::
 
     ``--gres-flags=allow-task-sharing`` only works at the ``srun``/task level, not allocation level (``salloc``, ``sbatch``).
-
-
-Network Card Pinning
-^^^^^^^^^^^^^^^^^^^^
-
-Messages larger than ~1MiB benefit from pinning the Pollara 400GbE AI NICs.
-The nearest NIC to any given task shares the index of the nearest GPU, but with the naming scheme ``ionic_<index>``.
-E.g. if your task was assigned ``GPU 1 (Bus 19)``, ``rsmi1`` - then your nearest NIC is labelled ``ionic_1``.
-
-The minimal settings can be achieved through setting the following environment variable as such:
-
-.. code-block:: bash
-
-    # ":1" refers to the UCX port
-    UCX_NET_DEVICES=ionic_1:1
-
-    # and if you have e.g. GPU 2 in your allocation as well
-    UCX_NET_DEVICES=ionic_1:1,ionic_2:1
-
-
-OLCF NIC Pinning
-""""""""""""""""
-
-OLCF provides a convenient tool for automatically pinning a NIC to a task.
-This tool is included in every Slurm task and **does not require the loading of a module or invoking of a script**.
-The tool is accessible via environment variables as shown in the example below:
-
-.. code-block:: bash
-
-    #!/bin/bash
-
-    # OLCF's NIC pinning tool will not overwrite set UCX_NET_DEVICES.
-    unset UCX_NET_DEVICES   # the default set of devices needs to be cleared.
-    export SLURM_UCX_PINNING_ENABLE=1
-
-Environment variables related to the tool are as follows
-
-.. list-table::
-    :header-rows: 1
-
-    * - Variable
-      - Input/Output
-      - Values
-      - Description
-    * - ``SLURM_UCX_PINNING_ENABLE``
-      - Input
-      - | ``0`` - False, default
-        | ``1`` - True
-      - Controls whether the NIC pinning tool takes any action.
-    * - ``SLURM_UCX_PINNING_VERBOSE``
-      - Input
-      - | ``0`` - False, default
-        | ``1`` - True
-      - Controls verbose output. When set, you will see
-    * - ``SLURM_UCX_PINNING_ALLOW_TCP``
-      - Input
-      - | ``0`` - False, default
-        | ``1`` - True
-      - Controls whether the tool additionally sets the ``ai<index>`` interface for TCP communications.
-    * - ``UCX_NET_DEVICES``
-      - Input + Output
-      - Any string, typically of format: ``^unwanted_device,device:1``
-      - | Input: Tells OLCF's pinning tool devices are already set, and nothing needs to be done.
-        | Output: The set of devices for a given task based on its resources assigned by Slurm.
-
-.. note::
-
-    PyTorch workloads should automatically use the set ``UCX_NET_DEVICES`` appropriately, with the exception that ``NCCL_SOCKET_IFNAME`` may need to be chosen.
-
-    Other RCCL-based workloads may need to have the following environment variables set on a per-task basis in order to achieve optimal results:
-
-    * ``NCCL_SOCKET_IFNAME`` - bringup environment variable for RCCL, IP initial exchanges.
-
-    * ``NCCL_IB_HCA`` - backend environment variable for RCCL, RDMA interface.
 
 
 .. todo: sbcast
@@ -2986,6 +3000,8 @@ The following environment variable can help maximize performance when scaling MP
 .. code-block:: bash
 
     UCX_TLS=sm,self,rocm_copy,rocm_ipc,cma,rc_verbs,tcp:aux
+
+
 
 
 .. _kubernetes-on-lux:
