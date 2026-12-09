@@ -4008,6 +4008,9 @@ And similarly, updating our Job example:
     spec:
       backoffLimit: 0
       template:
+        metadata:
+          annotations:
+            ccs.ornl.gov/fs: orion  # annotation for Orion access
         spec:
           containers:
             - image: "docker.io/subilabrahamornl/sampletorch:latest"
