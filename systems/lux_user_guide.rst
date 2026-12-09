@@ -3518,8 +3518,7 @@ In order to use GPU resources on the Lux Kubernetes system, you must submit a ``
     If you specify ``requests: amd.com/gpu:``, it **must** be equal to ``limits: amd.com/gpu:``.
     Otherwise, your job will be rejected.
 
-Under ``spec.containers`` in your deployment or pod configuration, you can include the GPU resource requests
-for your container as fields under the ``.resources`` field. For example:
+To demonstrate, here is an example Job configuration:
 
 .. code-block:: yaml
 
@@ -3551,7 +3550,7 @@ for your container as fields under the ``.resources`` field. For example:
 
     Currently, only one container in your ``Job`` may request GPUs.
 
-See the `torch_simple example <https://github.com/olcf/olcf_kubernetes_examples/tree/main/lux/torch_simple>`__ on how to run a pod with Pytorch running an MNIST example.
+See the `torch_simple example <https://github.com/olcf/olcf_kubernetes_examples/tree/main/lux/torch_simple>`__ on how to run a Job with Pytorch running an MNIST example.
 
 Requesting and Using Multiple GPUs
 ----------------------------------
@@ -3931,33 +3930,99 @@ with ``kubectl get pvc``.
    Unlike PVCs, you will not specify a ``.metadata.name`` in the ``volumeClaimTemplate`` for
    ephemeral storage. The name is automatically determined.
 
+Orion Filesystem Access
+-----------------------
 
-.. todo:
+.. note::
 
-   Accessing the Orion Filesystem
-   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   If you are mounting the Orion filesystem, then you cannot set
+   `.spec.containers[].securityContext.runAsUser` to run as another uid in the Pod. You can only
+   run as the default user (which is the ``<proj>_auser`` in your project). Files written to Orion
+   will be owned by that user, and any files you want to read must be readable by that user or its
+   groups. The best practice here would be to read and write files in the ``/lustre/orion/<your project>/proj-shared directory``. 
 
-   The Orion filesystem can be mounted into your Pod by adding the annotation ``ccs.ornl.gov/fs: orion`` to your Pod. For example, in our ``hello-pod`` yaml file
-   we can modify the ``metadata`` section like so to add an annotation:
 
-   .. code-block:: yaml
+Pods are able to mount the Orion filesystem by adding a metadata annotation. For example, we can
+update our Pod example from earlier:
 
-      apiVersion: v1
-      kind: Pod
-      metadata:
-        namespace: <namespace>
-        name: hello-pod
-        labels:
-          app: hello-pod
-        annotations:
-          ccs.ornl.gov/fs: orion
-      spec:
-        containers:
+.. code-block:: yaml
+
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      namespace: <namespace>
+      name: hello-pod
+      labels:
+        app: hello-pod
+      annotations:
+        ccs.ornl.gov/fs: orion # annotation for orion access
+    spec:
+      containers:
         - image: rancher/hello-world
           name: hello-pod
           ports:
-          - containerPort: 80
-        restartPolicy: Never
+            - containerPort: 80
+      restartPolicy: Never
+
+
+For a Deployment or a Job (in the GPU namespace), you need to specify the annotation in
+ in the Deployment's pod template in `.spec.template.metadata.annotations`. For example, updating our earlier Deployment example for Orion access:
+
+.. code-block:: yaml
+
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      namespace: <namespace>
+      name: recreate-example
+    spec:
+      replicas: 2
+      selector:
+        matchLabels:
+          deployment: recreate-example
+      strategy:
+        # We set the type of strategy to Recreate, which means that it will be scaled down prior to being scaled up
+        type: Recreate
+      template:
+        metadata:
+          labels:
+            deployment: recreate-example
+          annotations:
+            ccs.ornl.gov/fs: orion # annotation for orion access
+        spec:
+          containers:
+          - image: rancher/hello-world
+            name: deployment-example
+
+And similarly, updating our Job example:
+
+.. code-block:: yaml
+
+    apiVersion: batch/v1
+    kind: Job
+    metadata:
+      namespace: <proj>-gpu
+      annotations:
+        lux.olcf.ornl.gov/walltime: 60m
+      name: torch-pod
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          containers:
+            - image: "docker.io/subilabrahamornl/sampletorch:latest"
+              name: gpu-pod
+              workingDir: /opt
+              command: ["python3", "torch_mnist.py", "--accel"]
+              resources:
+                limits:
+                  amd.com/gpu: 1
+                requests:
+                  amd.com/gpu: 1
+          restartPolicy: Never
+
+
+
 
 
 Accessing your Application
