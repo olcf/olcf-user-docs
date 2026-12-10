@@ -1,0 +1,6 @@
+water.nw is DFT and was set to 300, above 250
+
+.. code-block:: console
+
+   $ fae . -r find 'nwchem.method.primary == "dft" and conditions.temperature > 250'
+   water.nw

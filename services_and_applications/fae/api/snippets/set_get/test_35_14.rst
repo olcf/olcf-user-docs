@@ -1,0 +1,11 @@
+One file has the key: exit 0, only the hit is printed, and the miss is silently skipped
+
+.. code-block:: console
+
+   $ fae "exit_codes.txt" "other.txt" get only_here; echo "exit=$?"
+   [
+       {
+           "other.txt": 1
+       }
+   ]
+   exit=0

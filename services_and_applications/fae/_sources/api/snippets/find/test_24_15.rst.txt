@@ -1,7 +1,0 @@
-UTF-8 query with no matches
-
-.. code-block:: console
-
-   $ fae utf8_test_dir/*.txt find 'title=="不存在的标题"'
-   (Expected: empty)
-   Correctly returned empty

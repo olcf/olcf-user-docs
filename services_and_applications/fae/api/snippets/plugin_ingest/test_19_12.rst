@@ -1,0 +1,13 @@
+Both files run an energy task; get reads their paths from stdin and prints each title
+
+.. code-block:: console
+
+   $ fae . -r find 'nwchem.tasks[].operation == "energy"' | fae - get nwchem.title
+   [
+       {
+           "methane.nw": "Methane SCF energy"
+       },
+       {
+           "water.nw": "Water DFT energy"
+       }
+   ]

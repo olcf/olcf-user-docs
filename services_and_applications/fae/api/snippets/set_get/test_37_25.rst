@@ -1,0 +1,8 @@
+set 8 is not a document
+
+.. code-block:: console
+
+   $ fae "notobject.txt" set '8'; echo "exit=$?"
+   ERROR Metadata must be a JSON object, not a value: '8'
+     To set one key use KEY=VALUE; to add to a list use KEY+=VALUE.
+   exit=1

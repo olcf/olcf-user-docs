@@ -1,0 +1,9 @@
+The standard tags[] fixture, to catch collateral damage
+
+.. code-block:: console
+
+   $ FAE_FIND_CACHE=0 fae find_test_dir -r find 'tags[]=="sweet"' 2>/dev/null
+
+.. code-block:: console
+
+   $ fae find_test_dir -r find 'tags[]=="sweet"' 2>/dev/null

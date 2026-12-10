@@ -1,0 +1,13 @@
+A plan adding one file's metadata to another runs without a traceback.
+
+.. code-block:: console
+
+   $ cd 'repo' && fae . -r ingest --plan 'plans/example4.toml'; echo "exit=$?"
+   9 files matched for ingestion; 4 parallel ingestion workers; execution mode: one-shot.
+   Files and Directories Ingested:
+   - repo/B/bam_1.txt using fae_text plugin
+   - repo/B/bam_2.txt using fae_text plugin
+   - repo/runs/r1/out/x.txt using fae_text plugin
+   Up to date, nothing written: 6 files (fae_text)
+   No target: 1 path (rule 1)
+   exit=0

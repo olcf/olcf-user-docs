@@ -1,7 +1,0 @@
-Binding prevents match when conditions true for DIFFERENT elements
-
-.. code-block:: console
-
-   $ fae "file3.json" find 'items[x].color=="red" and items[x].size==20'
-   (Expected: empty)
-   Correctly returned empty

@@ -1,0 +1,14 @@
+runs.ids+=7 makes runs.ids [7]
+
+.. code-block:: console
+
+   $ fae "append.txt" set 'runs.ids+=7'
+
+.. code-block:: console
+
+   $ fae "append.txt" get runs
+   {
+       "ids": [
+           7
+       ]
+   }

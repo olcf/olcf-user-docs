@@ -1,0 +1,6 @@
+Only methane.nw is an SCF calculation
+
+.. code-block:: console
+
+   $ fae . -r find 'nwchem.method.primary == "scf"'
+   methane.nw

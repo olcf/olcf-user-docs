@@ -1,0 +1,17 @@
+tags+=[d, e] adds both elements, not one list element
+
+.. code-block:: console
+
+   $ fae "append.txt" set 'tags+=[d, e]'
+
+.. code-block:: console
+
+   $ fae "append.txt" get tags
+   [
+       "a",
+       "b",
+       "c",
+       "c",
+       "d",
+       "e"
+   ]

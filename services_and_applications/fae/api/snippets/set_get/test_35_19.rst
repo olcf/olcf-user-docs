@@ -1,0 +1,7 @@
+get -v reports why it printed nothing: the key that was not found, with the file, and still exits 3
+
+.. code-block:: console
+
+   $ fae exit_codes.txt get -v missing 2>&1; echo "exit=$?"
+   ERROR exit_codes.txt: key '.missing' not found
+   exit=3

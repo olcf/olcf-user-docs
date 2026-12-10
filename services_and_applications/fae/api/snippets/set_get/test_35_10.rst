@@ -1,0 +1,10 @@
+people has one element; people[5].name is absent
+
+.. code-block:: console
+
+   $ fae "exit_codes.txt" set 'people=[{"name": "bob"}]'
+
+.. code-block:: console
+
+   $ fae "exit_codes.txt" get 'people[5].name'; echo "exit=$?"
+   exit=3

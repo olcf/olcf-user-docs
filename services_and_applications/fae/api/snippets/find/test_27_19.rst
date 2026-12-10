@@ -1,0 +1,8 @@
+With no cache at all, find must still be correct
+
+.. code-block:: console
+
+   $ fae find_test_dir -r find 'nest.a.b' 2>/dev/null
+   file1.txt
+   subdir1/file4.txt
+   subdir2/file6.txt

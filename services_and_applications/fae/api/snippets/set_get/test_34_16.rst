@@ -1,0 +1,10 @@
+Slicing a non-array value prints nothing and exits NOT\_FOUND (3), consistent with groups 33 and 35
+
+.. code-block:: console
+
+   $ fae "slices.txt" set 'meta={"k": "v"}'
+
+.. code-block:: console
+
+   $ out=$(fae "slices.txt" get 'meta[0:1]' 2>/dev/null); rc=$?; echo "{\"stdout\": \"$out\", \"exit\": $rc}"
+   {"stdout": "", "exit": 3}

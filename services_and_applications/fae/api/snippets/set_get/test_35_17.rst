@@ -1,0 +1,7 @@
+With stderr discarded, a miss produces zero bytes on stdout
+
+.. code-block:: console
+
+   $ fae "exit_codes.txt" get missing 2>/dev/null | wc -c | tr -d ' '; echo "exit=$?"
+   0
+   exit=0

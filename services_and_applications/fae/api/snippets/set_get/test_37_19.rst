@@ -1,0 +1,6 @@
+owner was never named
+
+.. code-block:: console
+
+   $ fae "documents.txt" get owner
+   "me"

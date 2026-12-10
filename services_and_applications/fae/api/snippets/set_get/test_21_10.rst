@@ -1,0 +1,10 @@
+The shell passes run\_id="8" through intact, so fae stores the string "8"
+
+.. code-block:: console
+
+   $ fae f set 'run_id="8"'
+
+.. code-block:: console
+
+   $ fae f get run_id
+   "8"

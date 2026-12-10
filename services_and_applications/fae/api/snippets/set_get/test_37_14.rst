@@ -1,0 +1,6 @@
+n is still 1
+
+.. code-block:: console
+
+   $ fae "append.txt" get n
+   1

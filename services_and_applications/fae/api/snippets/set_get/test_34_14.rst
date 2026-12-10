@@ -1,0 +1,9 @@
+people[0:2][].name returns the name of each element in the range
+
+.. code-block:: console
+
+   $ fae "slices.txt" get 'people[0:2][].name'
+   [
+       "alice",
+       "bob"
+   ]

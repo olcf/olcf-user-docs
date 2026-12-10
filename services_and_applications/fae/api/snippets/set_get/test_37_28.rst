@@ -1,0 +1,7 @@
+tags[]=x is query syntax; use += to add or [n] to set one element
+
+.. code-block:: console
+
+   $ fae "notobject.txt" set 'tags[]=x'; echo "exit=$?"
+   ERROR '[]' is query-only syntax and cannot be assigned: '.tags[]'. To add to a list use KEY+=VALUE; to set one element use KEY[n]=VALUE.
+   exit=1

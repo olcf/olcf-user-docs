@@ -1,0 +1,13 @@
+Slicing preserves element types
+
+.. code-block:: console
+
+   $ fae "slices.txt" set 'tags=["a","b","c","d"]'
+
+.. code-block:: console
+
+   $ fae "slices.txt" get 'tags[1:3]'
+   [
+       "b",
+       "c"
+   ]

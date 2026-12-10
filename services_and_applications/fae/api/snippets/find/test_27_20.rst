@@ -1,0 +1,6 @@
+The uncached path must honour the same traversal rule
+
+.. code-block:: console
+
+   $ fae find_test_dir -r find 'nest.a[].b' 2>/dev/null
+   file2.txt

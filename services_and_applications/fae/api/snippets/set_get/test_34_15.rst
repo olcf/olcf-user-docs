@@ -1,0 +1,13 @@
+Slices work on arrays nested inside objects
+
+.. code-block:: console
+
+   $ fae "slices.txt" set 'data.series=[10,20,30,40]'
+
+.. code-block:: console
+
+   $ fae "slices.txt" get 'data.series[1:3]'
+   [
+       20,
+       30
+   ]

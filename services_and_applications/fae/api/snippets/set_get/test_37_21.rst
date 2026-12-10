@@ -1,0 +1,12 @@
+Idempotent: the second application changes nothing
+
+.. code-block:: console
+
+   $ fae "documents.txt" set "shrink.json"
+
+.. code-block:: console
+
+   $ fae "documents.txt" get sim.steps
+   [
+       9
+   ]
