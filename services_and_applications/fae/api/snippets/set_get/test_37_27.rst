@@ -1,0 +1,7 @@
+The message names the requirement and the alternatives
+
+.. code-block:: console
+
+   $ fae "notobject.txt" set '[1, 2]' 2>&1
+   ERROR Metadata must be a JSON object, not a list: '[1, 2]'
+     To set one key use KEY=VALUE; to add to a list use KEY+=VALUE.

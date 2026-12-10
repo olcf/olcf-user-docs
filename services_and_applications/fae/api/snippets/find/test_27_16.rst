@@ -1,0 +1,6 @@
+A stale cache must fall back, never hide a newly written file
+
+.. code-block:: console
+
+   $ fae find_test_dir -r find 'nest.a.b == 42' 2>/dev/null
+   subdir2/file6.txt

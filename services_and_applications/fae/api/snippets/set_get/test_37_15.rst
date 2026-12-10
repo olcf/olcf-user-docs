@@ -1,0 +1,6 @@
+The message says what was not a list, and where
+
+.. code-block:: console
+
+   $ fae "append.txt" set 'n+=2' 2>&1
+   ERROR append.txt: Cannot append to n: it holds a value, not a list

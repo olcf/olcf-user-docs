@@ -1,0 +1,12 @@
+The list in the file is the list, however long the stored one was
+
+.. code-block:: console
+
+   $ fae "documents.txt" set "shrink.json"
+
+.. code-block:: console
+
+   $ fae "documents.txt" get sim.steps
+   [
+       9
+   ]

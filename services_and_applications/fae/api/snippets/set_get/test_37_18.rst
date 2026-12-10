@@ -1,0 +1,12 @@
+sim='{"temp": 1}' names sim, so sim IS that object; sim.steps is gone
+
+.. code-block:: console
+
+   $ fae "documents.txt" set 'sim={"temp": 1}'
+
+.. code-block:: console
+
+   $ fae "documents.txt" get sim
+   {
+       "temp": 1
+   }

@@ -1,0 +1,7 @@
+get -v on a file that has no metadata at all reports that, and exits 3
+
+.. code-block:: console
+
+   $ fae no_metadata.txt get -v 2>&1; echo "exit=$?"
+   ERROR no_metadata.txt: no metadata
+   exit=3

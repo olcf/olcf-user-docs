@@ -1,0 +1,6 @@
+fae rm only affects specified file's metadata
+
+.. code-block:: console
+
+   $ fae "persist_test_dir" -r find 'project=="beta"'
+   persist_test_dir/doc2.txt

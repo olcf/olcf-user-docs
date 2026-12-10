@@ -1,0 +1,6 @@
+A sentence, not a traceback (it used to be 'unhashable type: list')
+
+.. code-block:: console
+
+   $ fae "notobject.txt" set 'tags[]=x' 2>&1
+   ERROR '[]' is query-only syntax and cannot be assigned: '.tags[]'. To add to a list use KEY+=VALUE; to set one element use KEY[n]=VALUE.

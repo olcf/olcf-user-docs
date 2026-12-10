@@ -1,0 +1,6 @@
+Name binding in nested array context
+
+.. code-block:: console
+
+   $ fae *.txt find 'company.departments[d].employees[e].level>2 and company.departments[d].employees[e].name=="John"'
+   file1.txt

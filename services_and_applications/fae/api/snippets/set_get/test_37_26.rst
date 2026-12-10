@@ -1,0 +1,8 @@
+k is still 1 and the document is still an object
+
+.. code-block:: console
+
+   $ fae "notobject.txt" get
+   {
+       "k": 1
+   }

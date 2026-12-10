@@ -1,0 +1,6 @@
+people[0] exists but has no age
+
+.. code-block:: console
+
+   $ fae "exit_codes.txt" get 'people[0].age'; echo "exit=$?"
+   exit=3

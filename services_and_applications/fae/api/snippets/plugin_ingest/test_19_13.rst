@@ -1,0 +1,16 @@
+Where it is, how it is shared, the daemon, and the two tracked files
+
+.. code-block:: console
+
+   $ fae status
+   Repository
+       <project>
+   Sharing
+       declared   private
+       effective  you only           in sync
+   Daemon Service Health (<host>)
+       STOPPED
+   Metadata
+       2 tracked, 2 present
+   Cache
+       absent — run `fae cache build` to create it

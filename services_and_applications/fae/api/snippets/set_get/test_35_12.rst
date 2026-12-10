@@ -1,0 +1,6 @@
+A file with no metadata is silently skipped and exits 3
+
+.. code-block:: console
+
+   $ fae "no_metadata.txt" get anything; echo "exit=$?"
+   exit=3

@@ -1,0 +1,7 @@
+AND binds tighter than OR: (one person over 30 in Engineering) or banana
+
+.. code-block:: console
+
+   $ fae *.txt *.json find 'people[x].age>30 and people[x].department=="Engineering" or name=="banana"'
+   file1.txt
+   file2.txt

@@ -1,0 +1,6 @@
+Name binding works with != operator
+
+.. code-block:: console
+
+   $ fae *.txt *.json find 'people[x].department!="Intern" and people[x].age<30'
+   file1.txt

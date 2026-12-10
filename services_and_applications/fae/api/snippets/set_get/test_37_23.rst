@@ -1,0 +1,10 @@
+A null is a value, not a deletion; rm deletes
+
+.. code-block:: console
+
+   $ fae "documents.txt" set '{"owner": null}'
+
+.. code-block:: console
+
+   $ fae "documents.txt" get owner
+   null

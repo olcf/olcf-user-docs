@@ -1,0 +1,11 @@
+The file without metadata is silently skipped; the hit still exits 0
+
+.. code-block:: console
+
+   $ fae "exit_codes.txt" "no_metadata.txt" get exists; echo "exit=$?"
+   [
+       {
+           "exit_codes.txt": "yes"
+       }
+   ]
+   exit=0

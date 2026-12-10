@@ -1,0 +1,7 @@
+No link case prints a traceback.
+
+.. code-block:: console
+
+   $ cd 'set_get_test' && fae l.txt ingest --dry-run </dev/null; echo "exit=$?"
+   ERROR l.txt is a symbolic link to t.txt; fae keeps no metadata on links. Name the file it points to instead: t.txt
+   exit=1

@@ -1,0 +1,9 @@
+.nums[1:3] behaves the same as nums[1:3]
+
+.. code-block:: console
+
+   $ fae "slices.txt" get '.nums[1:3]'
+   [
+       2,
+       3
+   ]
