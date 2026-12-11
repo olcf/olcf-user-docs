@@ -2,7 +2,20 @@
 Slate User Guide
 ################
 
-.. _slate_overview:
+.. warning::
+
+   Slate is migrating from Openshift to Rancher. Some functionality will change with this migration.
+   If you have critical data or workloads currently running Slate, please perform any backups you
+   need. 
+
+   If you still need to reference the old Slate docs, they are still available in the old `URL <>`__
+   or by navigating to Services and Applications -> Legacy Services -> Slate from the sidebar.
+
+
+
+
+.. _slate_rancher_overview:
+
 
 ********
 Overview
