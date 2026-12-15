@@ -1,74 +1,20 @@
-POSIX File Metadata (FAE)
-=========================
+.. Generated from fae-docs-olcf docs/index.rst by scripts/sync_to_olcf.py. Edit it there.
 
-**FAE** (File Attribute Extensions) is a lightweight, Python-based command-line tool and background service for local metadata management on POSIX filesystems.
+FAE on OLCF
+===========
 
-Developed at the Oak Ridge Leadership Computing Facility (OLCF), FAE addresses critical gaps in scientific data management by providing:
+This is the OLCF-specific documentation for **FAE** (File Attribute
+Extensions), a command-line tool and background daemon for managing file
+metadata on POSIX filesystems. It covers using FAE with OLCF resources and
+with *Constellation*, the OLCF data publishing platform. Everything else
+about FAE is in the full FAE documentation, which this guide links to.
 
-* **Local metadata management** without network dependencies
-* **Automated file observation** via a background service
-* **Plugin architecture** for domain-specific metadata ingestion
-* **Sophisticated query capabilities** for metadata search
-
-FAE complements *Constellation* (data publishing), covering the ingestion and local management stages that come before publication.
-
-.. toctree::
-   :maxdepth: 2
-   :caption: About
-
-   user_guide/about
+If you have not used FAE before, start with :doc:`introduction`.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Getting Started
+   :caption: Contents
 
-   user_guide/installation
-   user_guide/quickstart
-   user_guide/concepts
-   user_guide/architecture
-
-.. toctree::
-   :maxdepth: 3
-   :caption: User Guide
-
-   user_guide/basic_usage
-   user_guide/completion
-   user_guide/custom_plugins
-   user_guide/ingest_plans
-   user_guide/daemon
-   user_guide/status
-   user_guide/sharing
-   user_guide/subrepos
-   user_guide/hpc
-   user_guide/publishing
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Reference
-
-   api/cli_reference
-   api/configuration
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Design
-
-   design/json_diagnosis
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Roadmap
-
-   user_guide/roadmap
-
-Indices and tables
-------------------
-
-* :ref:`genindex`
-* :ref:`search`
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Appendix
-
-   appendix/index
+   introduction
+   olcf
+   publishing
