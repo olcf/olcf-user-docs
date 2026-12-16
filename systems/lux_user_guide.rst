@@ -80,6 +80,8 @@ The MI355X GPUs are connected with Infinity Fabric GPU-GPU in the arrangement sh
 
     * hardware threads 112-127 | GPU 6 - Bus 0000:e6:00.0
 
+.. _lux_hpc-guide:
+
 ******************
 Lux HPC User Guide
 ******************
@@ -3002,8 +3004,6 @@ The following environment variable can help maximize performance when scaling MP
     UCX_TLS=sm,self,rocm_copy,rocm_ipc,cma,rc_verbs,tcp:aux
 
 
-
-
 .. _kubernetes-on-lux:
 
 *************************
@@ -4268,6 +4268,24 @@ Known Issues
   default user (which is the ``<project id>_auser``) which does not have a user name in the running
   container. This is fixed in Pytorch 2.13 and after.
 
+**************
+System Updates
+**************
+
+2026-12-17
+==========
+
+Relates to
+----------
+:ref:`lux_hpc-guide`
+
+Changes
+-------
+
+UCX NIC pinning on Lux will be enabled by default for all batch jobs on 12/17/2026.  The change is being made to improve MPI performance for MPI applications.  While we expect the change will benefit most MPI application, NIC pinning can be disabled by setting ``export SLURM_UCX_PINNING_ENABLE=0`` before running srun. If you encounter any issues please contact help@olcf.ornl.gov.
+
+
+You can also refer to :ref:`lux_nic-pin` for further details on UCX NIC Pinning usage.
 
 .. [#node-count] Node counts for HPC and Kubernetes on Lux depend on current machine split. Displayed value is the theoretical maximum.
 .. |node_count_note| replace:: Node counts for HPC and Kubernetes on Lux depend on current machine split. Displayed value is the theoretical maximum.
