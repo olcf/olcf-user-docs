@@ -4282,7 +4282,7 @@ Relates to
 Changes
 -------
 
-UCX NIC pinning on Lux will be enabled by default for all batch jobs on 12/17/2026.  The change is being made to improve MPI performance for MPI applications.  While we expect the change will benefit most MPI application, NIC pinning can be disabled by setting ``export SLURM_UCX_PINNING_ENABLE=0`` before running srun. If you encounter any issues please contact help@olcf.ornl.gov.
+UCX NIC pinning on Lux will be enabled by default for all batch jobs on 12/17/2026.  The change is being made to improve MPI performance for MPI applications.  While we expect the change will benefit most MPI application, NIC pinning can be disabled by setting ``export SLURM_UCX_PINNING_ENABLE=0`` before running ``srun``. If you encounter any issues please contact help@olcf.ornl.gov.
 
 
 You can also refer to :ref:`lux_nic-pin` for further details on UCX NIC Pinning usage.
