@@ -42,10 +42,6 @@ archive, through a Globus collection, or as a git repository (see
 The commands used here are described in `find reference <https://ornl.github.io/fae-docs/api/find/index.html>`__ and
 `set and get reference <https://ornl.github.io/fae-docs/api/set_get/index.html>`__.
 
-.. Example output on this page is verified by hand against the release these docs describe; pending
-   test-suite snippets. Paths are shown relative to
-   the dataset.
-
 Know What You Are Publishing
 ----------------------------
 
@@ -182,8 +178,8 @@ the dataset's layout, so they can be passed straight to a download.
 
 **3. Download the files you need**, by those paths, with the same tool.
 
-Run ``fae init`` once in the directory if you will change metadata or move
-files there, so your daemon watches it (see `concepts <https://ornl.github.io/fae-docs/user_guide/concepts.html>`__).
+To move downloaded files and keep their metadata with them, use ``fae <path>
+mv <dest>`` rather than ``mv`` (see :doc:`olcf`).
 
 Versioning the Metadata
 -----------------------

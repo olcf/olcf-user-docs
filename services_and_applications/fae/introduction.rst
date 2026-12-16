@@ -4,8 +4,8 @@ FAE in Brief
 ============
 
 FAE (File Attribute Extensions) is a lightweight, Python-based command-line
-tool and background daemon that records metadata about your files in a
-``.fae`` directory next to them. It needs no server and no network, so it
+tool, with an optional background daemon, that records metadata about your
+files in a ``.fae`` directory next to them. It needs no server and no network, so it
 works wherever you can run a command, including login, data-transfer and
 compute nodes. This page is all you need to follow the rest of this guide; the
 full documentation is at `FAE documentation <https://ornl.github.io/fae-docs/index.html>`__.
@@ -20,9 +20,10 @@ What FAE Does
   recorded about them, without opening the files.
 * **Extracts metadata with plugins.** A plugin reads a standard file format
   and records what it finds.
-* **Follows moved files.** A background daemon, started by FAE, moves the
-  metadata along when you move or rename a file. This is a best-effort
-  convenience, and works only on the node where the daemon runs.
+* **Moves metadata with files.** ``fae <path> mv <dest>`` moves a file or
+  directory and its metadata in one command, on any node. A background
+  daemon can also follow plain ``mv``, but only on the node where it runs; on
+  OLCF systems, turn it off and use ``fae mv`` (see :doc:`olcf`).
 
 How It Is Organised
 -------------------
@@ -39,7 +40,7 @@ A First Session
 .. code-block:: console
 
    $ pip install fae-metadata
-   $ fae setup
+   $ fae setup --no-daemon
    $ cd my_dataset
    $ fae init
    $ fae data/nd_001.h5 set 'experiment.type=neutron_diffraction'
@@ -52,8 +53,9 @@ A First Session
    introduction rather than recorded from a run. See `Installation <https://ornl.github.io/fae-docs/user_guide/installation.html>`__ and `Quickstart <https://ornl.github.io/fae-docs/user_guide/quickstart.html>`__
    for verified steps.
 
-``set`` records a key, a dot makes a nested key, and ``-r`` makes ``find`` look
-through the whole tree below ``.``. More: `Concepts <https://ornl.github.io/fae-docs/user_guide/concepts.html>`__, `Basic usage <https://ornl.github.io/fae-docs/user_guide/basic_usage.html>`__ and
+``fae setup --no-daemon`` sets FAE up without its daemon, as advised on OLCF
+systems (see :doc:`olcf`). ``set`` records a key, a dot makes a nested key,
+and ``-r`` makes ``find`` look through the whole tree below ``.``. More: `Concepts <https://ornl.github.io/fae-docs/user_guide/concepts.html>`__, `Basic usage <https://ornl.github.io/fae-docs/user_guide/basic_usage.html>`__ and
 `the find reference <https://ornl.github.io/fae-docs/api/find/index.html>`__.
 
 FAE and Constellation

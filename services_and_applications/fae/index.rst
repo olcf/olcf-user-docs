@@ -4,8 +4,8 @@ FAE on OLCF
 ===========
 
 This is the OLCF-specific documentation for **FAE** (File Attribute
-Extensions), a command-line tool and background daemon for managing file
-metadata on POSIX filesystems. It covers using FAE with OLCF resources and
+Extensions), a command-line tool for managing file metadata on POSIX
+filesystems. It covers using FAE with OLCF resources and
 with *Constellation*, the OLCF data publishing platform. Everything else
 about FAE is in the full FAE documentation, which this guide links to.
 
