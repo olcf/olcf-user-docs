@@ -2746,20 +2746,32 @@ The minimal settings can be achieved through setting the following environment v
 OLCF NIC Pinning
 ^^^^^^^^^^^^^^^^
 
-OLCF provides a convenient tool for automatically pinning a NIC to a task.
+OLCF provides a convenient tool for automatically pinning a NIC to a task via UCX variables.
 This tool is included in every Slurm task and **does not require the loading of a module or invoking of a script**.
-The tool is accessible via environment variables as shown in the example below:
+The tool is active by default and accessible via environment variables as shown in the example below:
 
 .. code-block:: bash
 
     #!/bin/bash
 
     # OLCF's NIC pinning tool will not overwrite set UCX_NET_DEVICES.
-    unset UCX_NET_DEVICES   # the default set of devices needs to be cleared.
+    unset UCX_NET_DEVICES   # Any set devices should be cleared. Lux does not set this variable by default.
     export SLURM_UCX_PINNING_ENABLE=1
 
     # in case the above does not work alone, the next step for network devices is to provide the TCP device
     export SLURM_UCX_PINNING_ALLOW_TCP=1
+
+    # srun <options> my_program_here
+
+
+.. note::
+
+    If you wish to disable the tool, you can quickly do so by setting the following in your batch script:
+
+    .. code-block:: bash
+
+        export SLURM_UCX_PINNING_ENABLE=0
+
 
 Environment variables related to the tool are as follows
 
@@ -2772,13 +2784,13 @@ Environment variables related to the tool are as follows
       - Description
     * - ``SLURM_UCX_PINNING_ENABLE``
       - Input
-      - | ``0`` - False, default
-        | ``1`` - True
+      - | ``0`` - False
+        | ``1`` - True, default
       - Controls whether the NIC pinning tool takes any action.
     * - ``SLURM_UCX_PINNING_ALLOW_TCP``
       - Input
-      - | ``0`` - False, default
-        | ``1`` - True
+      - | ``0`` - False
+        | ``1`` - True, default
       - | Controls whether the tool additionally sets the ``ai<index>`` interface for TCP communications.
         | This option may be helpful if you see UCX errors regarding "auxiliary transport"
     * - ``SLURM_UCX_PINNING_VERBOSE``
