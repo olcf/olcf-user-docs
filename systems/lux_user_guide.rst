@@ -2756,10 +2756,10 @@ The tool is active by default and accessible via environment variables as shown 
 
     # OLCF's NIC pinning tool will not overwrite set UCX_NET_DEVICES.
     unset UCX_NET_DEVICES   # Any set devices should be cleared. Lux does not set this variable by default.
-    export SLURM_UCX_PINNING_ENABLE=1
+    export SLURM_UCX_PINNING_ENABLE=1       # enabled by default. Set to 0 to disable.
 
     # in case the above does not work alone, the next step for network devices is to provide the TCP device
-    export SLURM_UCX_PINNING_ALLOW_TCP=1
+    export SLURM_UCX_PINNING_ALLOW_TCP=1    # enabled by default. Set to 0 to disable.
 
     # srun <options> my_program_here
 
