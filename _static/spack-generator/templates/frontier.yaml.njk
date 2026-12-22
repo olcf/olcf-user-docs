@@ -1,0 +1,175 @@
+# System: {{ system.label }}, toolchain: {{ toolchain.label }}, gpu: {{ gpu.label }}
+
+spack:
+  specs:
+  - group: MAIN
+    needs:{% if toolchain.value == "gnu" %} [base_gcc]
+{%- else %}
+    - base_gcc
+{%- endif %}
+{%- if toolchain.value == "amd" %}
+    - base_llvm-amdgpu
+{%- elif toolchain.value == "amd-cray" %}
+    - base_llvm-amdgpu_cray-fortran
+{%- endif %}
+################################################################################
+# ADD YOUR OWN SPECS HERE IN THE EMPTY []
+################################################################################
+    specs:
+    - matrix:
+      - []
+      - - "%{% if toolchain.value == "amd" %}amd_t{% elif toolchain.value == "amd-cray" %}amd_cray_t{% else %}gcc_t{% endif %}"
+################################################################################
+    override:
+      packages:
+{%- if toolchain.value == "gnu" %}
+        c: { prefer: [gcc] }
+        cxx: { prefer: [gcc] }
+        fortran: { require: [gcc] }
+{%- elif toolchain.value == "amd" %}
+        c: { prefer: [llvm-amdgpu] }
+        cxx: { prefer: [llvm-amdgpu] }
+        fortran: { require: [llvm-amdgpu] }
+{%- elif toolchain.value == "amd-cray" %}
+        c: { prefer: [llvm-amdgpu] }
+        cxx: { prefer: [llvm-amdgpu] }
+        fortran: { require: [cray-fortran] }
+{%- endif %}
+        gcc: { require: ["@{{ versions.gcc }}"] }
+  - group: base_gcc
+    specs:
+    - gcc@{{ versions.gcc }}
+{%- if toolchain.value == "amd" or toolchain.value == "amd-cray" %}
+  - group: base_llvm-amdgpu{% if toolchain.value == "amd-cray" %}_cray-fortran{% endif %}
+    needs: [base_gcc]
+    specs:{% if toolchain.value == "amd" %} [llvm-amdgpu@{{ versions.rocm }}]
+{%- else %}
+    - llvm-amdgpu@{{ versions.rocm }}
+{%- endif %}
+{%- if toolchain.value == "amd-cray" %}
+    - cray-fortran@{{ versions['cray-fortran'] }}
+{%- endif %}
+    override:
+      packages:
+        c: { require: [gcc] }
+        cxx: { require: [gcc] }
+        fortran: { require: [gcc] }
+        gcc: { require: ["@{{ versions.gcc }}"] }
+{%- endif %}
+  toolchains:
+{%- if toolchain.value == "gnu" %}
+    gcc_t:
+    - spec: "%c=gcc@{{ versions.gcc }}"
+      when: "%c"
+    - spec: "%cxx=gcc@{{ versions.gcc }}"
+      when: "%cxx"
+    - spec: "%fortran=gcc@{{ versions.gcc }}"
+      when: "%fortran"
+{%- elif toolchain.value == "amd" %}
+    amd_t:
+    - spec: "%c=llvm-amdgpu@{{ versions.rocm }}"
+      when: "%c"
+    - spec: "%cxx=llvm-amdgpu@{{ versions.rocm }}"
+      when: "%cxx"
+    - spec: "%fortran=llvm-amdgpu@{{ versions.rocm }}"
+      when: "%fortran"
+{%- elif toolchain.value == "amd-cray" %}
+    amd_cray_t:
+    - spec: "%c=llvm-amdgpu@{{ versions.rocm }}"
+      when: "%c"
+    - spec: "%cxx=llvm-amdgpu@{{ versions.rocm }}"
+      when: "%cxx"
+    - spec: "%fortran=cray-fortran@{{ versions['cray-fortran'] }}"
+      when: "%fortran"
+{%- endif %}
+  view: false
+  config:
+    install_tree:
+      root: ~/opt/spack
+  concretizer:
+    unify: true
+    os_compatible:
+      opensuse15: [suse15]
+      suse15: [opensuse15]
+  container:
+    format: singularity
+    images:
+      os: opensuse/leap:15
+      spack: 1.2.2
+    strip: false
+    labels:
+      system: {{ system.label }}
+      os: {{ os.label }}
+      toolchain: {{ toolchain.label }}
+      gpu: {{ gpu.label }}
+  repos:
+    nccs:
+      git: https://github.com/olcf/nccs-spack-packages.git
+    builtin:
+      branch: releases/v2026.12
+  mirrors:
+    nccs:
+      url: oci://harbor.ccs.ornl.gov/spack-build-cache/frontier
+      autopush: false
+      binary: true
+      source: false
+  packages:
+    all:
+      prefer:
+      - +fortran
+      - +mpi
+      - +openmp
+      - threads=openmp
+{%- if gpu.value == "amd" %}
+      - +hip
+      - +rocm
+      - amdgpu_target=gfx90a
+{%- endif %}
+    cassini-headers: { require: ["@{{ versions.shs }}"] }
+{%- if toolchain.value == "amd-cray" %}
+    cray-fortran: { require: ["@{{ versions['cray-fortran'] }}"] }
+{%- endif %}
+    cray-mpich:
+      buildable: true
+{%- if gpu.value == "amd" %}
+      require:
+      - "@{{ versions.mpi }}"
+      - +rocm
+{%- else %}
+      require: ["@{{ versions.mpi }}"]
+{%- endif %}
+    cray-pmi:
+      buildable: true
+      require: ["@{{ versions['cray-pmi'] }}"]
+    cxi-driver: { require: ["@{{ versions.shs }}"] }
+    gcc:
+      externals:
+      - spec: gcc@7.5.0 languages:='c,c++,fortran'
+        prefix: /usr
+        extra_attributes:
+          compilers:
+            c: /usr/bin/gcc
+            cxx: /usr/bin/g++
+            fortran: /usr/bin/gfortran
+    kdreg2: { require: ["@{{ versions.shs }}"] }
+    libcxi: {% if gpu.value == "none" %}{ require: ["@{{ versions.shs }}"] }
+{%- elif gpu.value == "amd" %}
+      require:
+      - "@{{ versions.shs }}"
+      - +rocm
+{%- endif %}
+    libfabric:
+      require:
+      - "@{{ versions.libfabric }}"
+      - +kdreg
+{%- if gpu.value == "amd" %}
+      - +rocm
+{%- endif %}
+      - fabrics:=cxi,lnx,rxd,rxm,shm,tcp,udp
+{%- if toolchain.value == "amd" or toolchain.value == "amd-cray" %}
+    libllvm: { require: [llvm-amdgpu] }
+{%- endif %}
+{%- if toolchain.value == "amd" or toolchain.value == "amd-cray" or gpu.value == "amd" %}
+    llvm-amdgpu: { require: ["@{{ versions.rocm }}"] }
+{%- endif %}
+    mpi: { require: [cray-mpich] }
