@@ -9,8 +9,6 @@ spack:
 {%- endif %}
 {%- if toolchain.value == "amd" %}
     - base_llvm-amdgpu
-{%- elif toolchain.value == "amd-cray" %}
-    - base_llvm-amdgpu_cray-fortran
 {%- endif %}
 ################################################################################
 # ADD YOUR OWN SPECS HERE IN THE EMPTY []
@@ -18,7 +16,7 @@ spack:
     specs:
     - matrix:
       - []
-      - - "%{% if toolchain.value == "amd" %}amd_t{% elif toolchain.value == "amd-cray" %}amd_cray_t{% else %}gcc_t{% endif %}"
+      - - "%{% if toolchain.value == "amd" %}amd_t{% else %}gcc_t{% endif %}"
 ################################################################################
     override:
       packages:
@@ -30,25 +28,15 @@ spack:
         c: { prefer: [llvm-amdgpu] }
         cxx: { prefer: [llvm-amdgpu] }
         fortran: { require: [llvm-amdgpu] }
-{%- elif toolchain.value == "amd-cray" %}
-        c: { prefer: [llvm-amdgpu] }
-        cxx: { prefer: [llvm-amdgpu] }
-        fortran: { require: [cray-fortran] }
 {%- endif %}
         gcc: { require: ["@{{ versions.gcc }}"] }
   - group: base_gcc
     specs:
     - gcc@{{ versions.gcc }}
-{%- if toolchain.value == "amd" or toolchain.value == "amd-cray" %}
-  - group: base_llvm-amdgpu{% if toolchain.value == "amd-cray" %}_cray-fortran{% endif %}
+{%- if toolchain.value == "amd" %}
+  - group: base_llvm-amdgpu
     needs: [base_gcc]
-    specs:{% if toolchain.value == "amd" %} [llvm-amdgpu@{{ versions.rocm }}]
-{%- else %}
-    - llvm-amdgpu@{{ versions.rocm }}
-{%- endif %}
-{%- if toolchain.value == "amd-cray" %}
-    - cray-fortran@{{ versions['cray-fortran'] }}
-{%- endif %}
+    specs: [llvm-amdgpu@{{ versions.rocm }}]
     override:
       packages:
         c: { require: [gcc] }
@@ -73,19 +61,8 @@ spack:
       when: "%cxx"
     - spec: "%fortran=llvm-amdgpu@{{ versions.rocm }}"
       when: "%fortran"
-{%- elif toolchain.value == "amd-cray" %}
-    amd_cray_t:
-    - spec: "%c=llvm-amdgpu@{{ versions.rocm }}"
-      when: "%c"
-    - spec: "%cxx=llvm-amdgpu@{{ versions.rocm }}"
-      when: "%cxx"
-    - spec: "%fortran=cray-fortran@{{ versions['cray-fortran'] }}"
-      when: "%fortran"
 {%- endif %}
   view: false
-  config:
-    install_tree:
-      root: ~/opt/spack
   concretizer:
     unify: true
     os_compatible:
@@ -126,9 +103,6 @@ spack:
       - amdgpu_target=gfx90a
 {%- endif %}
     cassini-headers: { require: ["@{{ versions.shs }}"] }
-{%- if toolchain.value == "amd-cray" %}
-    cray-fortran: { require: ["@{{ versions['cray-fortran'] }}"] }
-{%- endif %}
     cray-mpich:
       buildable: true
 {%- if gpu.value == "amd" %}
@@ -166,10 +140,10 @@ spack:
       - +rocm
 {%- endif %}
       - fabrics:=cxi,lnx,rxd,rxm,shm,tcp,udp
-{%- if toolchain.value == "amd" or toolchain.value == "amd-cray" %}
+{%- if toolchain.value == "amd" %}
     libllvm: { require: [llvm-amdgpu] }
 {%- endif %}
-{%- if toolchain.value == "amd" or toolchain.value == "amd-cray" or gpu.value == "amd" %}
+{%- if toolchain.value == "amd" or gpu.value == "amd" %}
     llvm-amdgpu: { require: ["@{{ versions.rocm }}"] }
 {%- endif %}
     mpi: { require: [cray-mpich] }
