@@ -1,0 +1,102 @@
+/* Styles for the Spack environment generator. Everything is scoped to
+   .spack-gen so it can be embedded in a Sphinx page without leaking.
+   Palette follows the OLCF/ORNL brand colors (green, blue, gray). */
+.spack-gen {
+  --sg-green: #007833;
+  --sg-green-dark: #005f28;
+  --sg-blue: #00629b;
+  --sg-navy: #1f2a37;
+  --sg-panel: #ffffff;
+  --sg-input: #ffffff;
+  --sg-border: #d5dbe1;
+  --sg-text: #1f2a37;
+  --sg-muted: #5b6672;
+  --sg-success: #007833;
+  --sg-error: #c0392b;
+  box-sizing: border-box;
+  padding: 1.75rem;
+  border: 1px solid var(--sg-border);
+  border-top: 4px solid var(--sg-green);
+  border-radius: 10px;
+  background: var(--sg-panel);
+  color: var(--sg-text);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 8px 24px rgba(16, 24, 40, 0.05);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+.spack-gen *, .spack-gen *::before, .spack-gen *::after { box-sizing: inherit; }
+.spack-gen .sg-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.spack-gen label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sg-muted);
+}
+.spack-gen select, .spack-gen button, .spack-gen textarea { font: inherit; }
+.spack-gen select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--sg-border);
+  border-radius: 6px;
+  background: var(--sg-input);
+  color: var(--sg-text);
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.spack-gen select:hover:not(:disabled) { border-color: var(--sg-blue); }
+.spack-gen select:focus-visible, .spack-gen textarea:focus-visible, .spack-gen button:focus-visible {
+  outline: none;
+  border-color: var(--sg-blue);
+  box-shadow: 0 0 0 3px rgba(0, 98, 155, 0.25);
+}
+.spack-gen textarea {
+  width: 100%;
+  min-height: 440px;
+  resize: vertical;
+  padding: 1rem;
+  border: 1px solid var(--sg-border);
+  border-radius: 6px;
+  background: #f7f9fa;
+  color: var(--sg-navy);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  tab-size: 2;
+}
+.spack-gen .sg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.spack-gen button {
+  cursor: pointer;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--sg-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--sg-navy);
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+.spack-gen button:hover:not(:disabled) { background: #f1f4f7; border-color: var(--sg-blue); }
+.spack-gen button.sg-primary { border-color: var(--sg-green); background: var(--sg-green); color: #fff; }
+.spack-gen button.sg-primary:hover:not(:disabled) { background: var(--sg-green-dark); border-color: var(--sg-green-dark); }
+.spack-gen button:disabled, .spack-gen select:disabled { cursor: not-allowed; opacity: 0.5; }
+.spack-gen .sg-status { min-height: 1.5em; color: var(--sg-success); font-size: 0.9rem; }
+.spack-gen .sg-status.sg-error { color: var(--sg-error); }
+.spack-gen[hidden], .spack-gen [hidden] { display: none !important; }
+@media (max-width: 650px) {
+  .spack-gen .sg-controls { grid-template-columns: 1fr; }
+}
