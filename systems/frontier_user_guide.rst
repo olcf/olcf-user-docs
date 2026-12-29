@@ -4288,6 +4288,9 @@ System Updates
 
 On Tuesday, December 29, 2026, Frontier was rebooted to upgrade system software and add new AMD ROCm versions.
 As a result, ROCm versions 10.1 and 10.2 are now available on Frontier.
+ROCm 10.1 and 10.2 are not officially supported by any existing HPE/Cray Programming Environment, and as such, features such as GPU-awa
+re MPI may not work properly in all cases.
+ROCm 10.1 and 10.2 are not yet recommended for general use, only in cases where newer RCCL or ROCm libraries are required.
 
 .. warning::
 

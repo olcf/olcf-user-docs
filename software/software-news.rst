@@ -13,6 +13,9 @@ Frontier: new ROCm Python wheel stubs (December 29, 2026)
 ---------------------------------------------------------
 
 Frontier was rebooted on December 29 in part to install ROCm 10.1 and 10.2.
+ROCm 10.1 and 10.2 are not officially supported by any existing HPE/Cray Programming Environment, and as such, features such as GPU-aware MPI may not work properly in all cases.
+ROCm 10.1 and 10.2 are not yet recommended for general use, only in cases where newer RCCL or ROCm libraries are required.
+
 Both ROCm 10.1 and 10.2 ship with a RCCL version that does not work by default on Frontier.
 OLCF has patched the RCCL in these ROCm installations on Frontier to fix this issue, but Python software such as PyTorch will download its own RCCL by default.
 To force Python-based software to use the system-provided patched RCCL, add the following ROCm paths to your ``LD_LIBRARY_PATH``: ``export LD_LIBRARY_PATH=${ROCM_PATH}/lib/host-math/lib/:${ROCM_PATH}/lib/rocm_sysdeps/lib:${LD_LIBRARY_PATH}``, then add ``--find-links ${ROCM_PATH}/olcf_pip_wheels`` to your ``pip install`` command.
