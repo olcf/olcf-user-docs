@@ -4283,6 +4283,36 @@ Understanding the network counters can be challenging. If you are encountering n
 System Updates 
 ============== 
 
+2026-12-39
+----------
+
+On Tuesday, December 29, 2026, Frontier was rebooted to upgrade system software and add new AMD ROCm versions.
+As a result, ROCm versions 10.1 and 10.2 are now available on Frontier.
+
+.. warning::
+
+    Both ROCm 10.1 and 10.2 ship with a RCCL version that does not work by default on Frontier.
+    OLCF has patched the RCCL in these ROCm releases on Frontier to fix this issue, but Python software such as PyTorch will download its own RCCL by default.
+    To force Python-based software to use the system-provided patched RCCL, add the following ROCm paths to your ``LD_LIBRARY_PATH``: ``export LD_LIBRARY_PATH=${ROCM_PATH}/lib/host-math/lib/:${ROCM_PATH}/lib/rocm_sysdeps/lib:${LD_LIBRARY_PATH}``, then add ``--find-links ${ROCM_PATH}/olcf_pip_wheels`` to your ``pip install`` command.
+    The ``olcf_pip_wheels`` are effectively no-op wheel stubs for the ROCm packages to prevent PyTorch (from either AMD or PyTorch community wheels) from downloading its own ROCm.
+    These ``olcf_pip_wheels`` will be implemented by OLCF in all new ROCm versions >= 7.14 until further notice.
+    Then PyTorch will pick up the patched RCCL version from the system installation of ROCm.
+    For example:
+
+    .. code-block:: bash
+
+        module load PrgEnv-gnu
+        module load rocm/10.2
+        export LD_LIBRARY_PATH=${ROCM_PATH}/lib/host-math/lib/:${ROCM_PATH}/lib/rocm_sysdeps/lib:${LD_LIBRARY_PATH}
+
+        # Install PyTorch 2.13 using the AMD-authored Python wheels
+        pip install torch[device-gfx90a]==2.13.0+rocm${CRAY_ROCM_VERSION} \
+                    torchvision[device-gfx90a]==0.28.0+rocm${CRAY_ROCM_VERSION} \
+                    torchaudio==2.11.0.2+rocm${CRAY_ROCM_VERSION} \
+                    --find-links ${ROCM_PATH}/olcf_pip_wheels \
+                    --index-url https://stable.repo.amd.com/rocm/whl-next/
+
+
 2026-11-10
 ----------
 
