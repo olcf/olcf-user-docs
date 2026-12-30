@@ -98,7 +98,7 @@ When navigating the install instructions on PyTorch's website, make sure to indi
            conda activate $PWD/condaenv
 
            # Installing Pytorch 2.14
-           echo "Using PyTorch 2.12 from AMD repo for ROCm/7.14.1"
+           echo "Using PyTorch 2.14 from AMD repo for ROCm/7.14.1"
            export PYTORCH_ROCM=7.14
            pip install torch[device-gfx90a]==2.14.0+rocm${PYTORCH_ROCM} torchvision[device-gfx90a]==0.29.0+rocm${PYTORCH_ROCM} torchaudio==2.11.1+rocm${PYTORCH_ROCM} \
             --find-links ${ROCM_PATH}/olcf_pip_wheels --index-url https://download.pytorch.org/whl/rocm${PYTORCH_ROCM}
