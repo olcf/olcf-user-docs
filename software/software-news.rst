@@ -9,6 +9,8 @@ most recent changes are listed first.
 
 ----
 
+.. _new-rocm10-torch-instructions-frontier:
+
 Frontier: new ROCm Python wheel stubs (December 29, 2026)
 ---------------------------------------------------------
 
