@@ -39,34 +39,92 @@ Installing PyTorch
 In general, installing either the "stable" or "nightly" wheels of PyTorch>=2.1.0 listed on `Pytorch's Website <https://pytorch.org/get-started/locally/>`__ works on Frontier; however, more recent PyTorch versions typically have better ROCm integration and support.
 When navigating the install instructions on PyTorch's website, make sure to indicate "Linux", "Pip", and "ROCm" for accurate install instructions.
 
-Let's follow those instructions to install a stable wheel of torch 2.10.0 with ROCm 7.1.1.
-This combination is the current recommendation on Frontier because it is capable of supporting PyTorch, PyTorch Geometric, and Flash Attention within the same virtual environment and ROCm version; however, for PyTorch-only users, versions of Pytorch that are compatible with ROCm 7.0.2 and 7.2.0 are also recommended. 
+.. note::
 
-First, load your modules:
+   ROCm 7.14 and above follow different steps for installing and using
+   Pytorch. ROCm 7.14 and above are not officially supported by any existing HPE/Cray Programming
+   environment. Use these versions only in cases where newer ROCm and RCCL libraries are required.
+   See more info about this in the Software News page :ref:`new-rocm10-torch-instructions-frontier`.
+   Navigate the tabs below to see instructions for installing Pytorch for different ROCm versions.
 
-.. code-block:: bash
+.. tab-set::
 
-   module load PrgEnv-gnu/8.7.0
-   module load cpe/26.03
-   module load miniforge3/23.11.0-0
-   module load rocm/7.1.1
-   module load craype-accel-amd-gfx90a
+    .. tab-item:: ROCm 7.1
 
-   # Because using a non-default CPE
-   export LD_LIBRARY_PATH=$CRAY_LD_LIBRARY_PATH:$LD_LIBRARY_PATH
- 
-Next, create and activate a conda environment that we will install ``torch`` into:
+         Let's follow those instructions to install a stable wheel of torch 2.10.0 with ROCm 7.1.1.
+         This combination is the current recommendation on Frontier because it is capable of supporting PyTorch, PyTorch Geometric, and Flash Attention within the same virtual environment and ROCm version; however, for PyTorch-only users, versions of Pytorch that are compatible with ROCm 7.0.2 and 7.2.0 are also recommended. 
+         
+         First, load your modules:
+         
+         .. code-block:: bash
+         
+            module load PrgEnv-gnu/8.7.0
+            module load cpe/26.03
+            module load miniforge3/23.11.0-0
+            module load rocm/7.1.1
+            module load craype-accel-amd-gfx90a
+         
+            # Because using a non-default CPE
+            export LD_LIBRARY_PATH=$CRAY_LD_LIBRARY_PATH:$LD_LIBRARY_PATH
+          
+         Next, create and activate a conda environment that we will install ``torch`` into:
+         
+         .. code-block:: bash
+         
+            conda create -p /path/to/my_env python=3.12 -c conda-forge
+            conda activate /path/to/my_env
+         
+         Finally, install PyTorch:
+         
+         .. code-block:: bash
+         
+            pip install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/rocm7.1
 
-.. code-block:: bash
 
-   conda create -p /path/to/my_env python=3.12 -c conda-forge
-   conda activate /path/to/my_env
+    .. tab-item:: ROCm 7.14
 
-Finally, install PyTorch:
+        .. code-block:: bash
 
-.. code-block:: bash
+           module load PrgEnv-gnu/8.7.0
+           module load miniforge3/23.11.0-0
+           module load rocm/7.14.1
 
-   pip install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/rocm7.1
+           # to force Pytorch to use the OLCF installed RCCL rather than the RCCL it is packaged with
+           export LD_LIBRARY_PATH=${ROCM_PATH}/lib/host-math/lib/:${ROCM_PATH}/lib/rocm_sysdeps/lib:${LD_LIBRARY_PATH}
+
+           # create and activate a conda environment we will install torch into. Make sure to change
+           # the path to your preferred path
+           conda create -p $PWD/condaenv python=3.12 -c conda-forge
+           conda activate $PWD/condaenv
+
+           # Installing Pytorch 2.14
+           echo "Using PyTorch 2.12 from AMD repo for ROCm/7.14.1"
+           export PYTORCH_ROCM=7.14
+           pip install torch[device-gfx90a]==2.14.0+rocm${PYTORCH_ROCM} torchvision[device-gfx90a]==0.29.0+rocm${PYTORCH_ROCM} torchaudio==2.11.1+rocm${PYTORCH_ROCM} \
+            --find-links ${ROCM_PATH}/olcf_pip_wheels --index-url https://download.pytorch.org/whl/rocm${PYTORCH_ROCM}
+
+    .. tab-item:: ROCm 10.x
+
+        The below instructions apply to the ROCm 10.x modules available on Frontier
+
+        .. code-block:: bash
+
+           module load PrgEnv-gnu/8.7.0
+           module load miniforge3/23.11.0-0
+           module load rocm/10.1.0 # also can use 10.2.0
+
+           # to force Pytorch to use the OLCF installed RCCL rather than the RCCL it is packaged with
+           export LD_LIBRARY_PATH=${ROCM_PATH}/lib/host-math/lib/:${ROCM_PATH}/lib/rocm_sysdeps/lib:${LD_LIBRARY_PATH}
+
+           # create and activate a conda environment we will install torch into. Make sure to change
+           # the path to your preferred path
+           conda create -p $PWD/condaenv python=3.12 -c conda-forge
+           conda activate $PWD/condaenv
+
+           # Installing Pytorch 2.14
+           echo "Using PyTorch 2.14 from AMD repo for ROCm/10.1.0"
+           pip install torch[device-gfx90a]==2.14.0+rocm${CRAY_ROCM_VERSION} torchvision[device-gfx90a]==0.29.2+rocm${CRAY_ROCM_VERSION} torchaudio==2.11.0.3+rocm${CRAY_ROCM_VERSION} \
+            --find-links ${ROCM_PATH}/olcf_pip_wheels --index-url https://stable.repo.amd.com/rocm/whl-next/
 
 You should now be ready to use PyTorch on Frontier!
 
@@ -457,46 +515,97 @@ Both scripts below use ``DistributedDataParallel`` and can run across multiple n
 
 To run the python scripts, an example batch script is given below:
 
-.. dropdown:: Batch Script
+.. tab-set::
 
-    .. code-block:: bash
+   .. tab-item:: ROCm 7.1
 
-       #!/bin/bash
-       #SBATCH -A PROJECT_ID
-       #SBATCH -J ddp_test
-       #SBATCH -o logs/ddp_test-%j.o
-       #SBATCH -e logs/ddp_test-%j.e
-       #SBATCH -t 00:05:00
-       #SBATCH -p batch
-       #SBATCH -N 2
-       #SBATCH --network=disable_rdzv_get
+        .. dropdown:: Batch Script
+        
+            .. code-block:: bash
+        
+               #!/bin/bash
+               #SBATCH -A PROJECT_ID
+               #SBATCH -J ddp_test
+               #SBATCH -o logs/ddp_test-%j.o
+               #SBATCH -e logs/ddp_test-%j.e
+               #SBATCH -t 00:05:00
+               #SBATCH -p batch
+               #SBATCH -N 2
+               #SBATCH --network=disable_rdzv_get
+        
+               # Load modules
+               module load PrgEnv-gnu/8.7.0
+               module load cpe/26.03
+               module load miniforge3/23.11.0-0
+               module load rocm/7.1.1
+               module load rccl-net-plugin
+               module load craype-accel-amd-gfx90a
+        
+               # Because using a non-default CPE
+               export LD_LIBRARY_PATH=$CRAY_LD_LIBRARY_PATH:$LD_LIBRARY_PATH
+        
+               # Activate your environment
+               conda activate $PWD/my_env
+        
+               # Get address of head node
+               export MASTER_ADDR=$(hostname -i)
+        
+               # Needed to bypass MIOpen, Disk I/O Errors
+               export MIOPEN_USER_DB_PATH="/tmp/my-miopen-cache"
+               export MIOPEN_CUSTOM_CACHE_DIR=${MIOPEN_USER_DB_PATH}
+               rm -rf ${MIOPEN_USER_DB_PATH}
+               mkdir -p ${MIOPEN_USER_DB_PATH}
+        
+               # Run script
+               #srun -N2 -n16 -c7 --gpus-per-task=1 --gpu-bind=closest python3 -W ignore -u ./multinode_olcf.py 2000 10 --master_addr=$MASTER_ADDR --master_port=3442
+               #srun -N2 -n16 -c7 --gpus-per-task=1 --gpu-bind=closest python3 -W ignore -u ./microbench_olcf.py --batch-size 1024 --master_addr=$MASTER_ADDR --master_port=3442
 
-       # Load modules
-       module load PrgEnv-gnu/8.7.0
-       module load cpe/26.03
-       module load miniforge3/23.11.0-0
-       module load rocm/7.1.1
-       module load rccl-net-plugin
-       module load craype-accel-amd-gfx90a
+   .. tab-item:: ROCm 7.14 and above
 
-       # Because using a non-default CPE
-       export LD_LIBRARY_PATH=$CRAY_LD_LIBRARY_PATH:$LD_LIBRARY_PATH
+        .. dropdown:: Batch Script
+        
+            .. code-block:: bash
+        
+               #!/bin/bash
+               #SBATCH -A PROJECT_ID
+               #SBATCH -J ddp_test
+               #SBATCH -o logs/ddp_test-%j.o
+               #SBATCH -e logs/ddp_test-%j.e
+               #SBATCH -t 00:05:00
+               #SBATCH -p batch
+               #SBATCH -N 2
+               #SBATCH --network=disable_rdzv_get
+        
+               # Load modules
+               module load PrgEnv-gnu/8.7.0
+               module load miniforge3/23.11.0-0
 
-       # Activate your environment
-       conda activate /path/to/my_env
+               # change this to rocm/10.1.0 or rocm/10.2.0 if
+               # you are using that
+               module load rocm/7.14.1 
 
-       # Get address of head node
-       export MASTER_ADDR=$(hostname -i)
+               module load rccl-net-plugin
+               module load craype-accel-amd-gfx90a
+        
+        
+               # Activate your environment
+               conda activate /path/to/my_env
+        
+               # Get address of head node
+               export MASTER_ADDR=$(hostname -i)
+        
+               # Needed to bypass MIOpen, Disk I/O Errors
+               export MIOPEN_USER_DB_PATH="/tmp/my-miopen-cache"
+               export MIOPEN_CUSTOM_CACHE_DIR=${MIOPEN_USER_DB_PATH}
+               rm -rf ${MIOPEN_USER_DB_PATH}
+               mkdir -p ${MIOPEN_USER_DB_PATH}
 
-       # Needed to bypass MIOpen, Disk I/O Errors
-       export MIOPEN_USER_DB_PATH="/tmp/my-miopen-cache"
-       export MIOPEN_CUSTOM_CACHE_DIR=${MIOPEN_USER_DB_PATH}
-       rm -rf ${MIOPEN_USER_DB_PATH}
-       mkdir -p ${MIOPEN_USER_DB_PATH}
-
-       # Run script
-       #srun -N2 -n16 -c7 --gpus-per-task=1 --gpu-bind=closest python3 -W ignore -u ./multinode_olcf.py 2000 10 --master_addr=$MASTER_ADDR --master_port=3442
-       #srun -N2 -n16 -c7 --gpus-per-task=1 --gpu-bind=closest python3 -W ignore -u ./microbench_olcf.py --batch-size 1024 --master_addr=$MASTER_ADDR --master_port=3442
+               # Make the OLCF installed ROCm libraries visible to torch
+               export LD_LIBRARY_PATH=${ROCM_PATH}/lib/host-math/lib/:${ROCM_PATH}/lib/rocm_sysdeps/lib:${LD_LIBRARY_PATH}
+        
+               # Run script
+               #srun -N2 -n16 -c7 --gpus-per-task=1 --gpu-bind=closest python3 -W ignore -u ./multinode_olcf.py 2000 10 --master_addr=$MASTER_ADDR --master_port=3442
+               #srun -N2 -n16 -c7 --gpus-per-task=1 --gpu-bind=closest python3 -W ignore -u ./microbench_olcf.py --batch-size 1024 --master_addr=$MASTER_ADDR --master_port=3442
 
 As mentioned on our :doc:`/software/python/index` page, submitting batch scripts like below is recommended when using conda environments:
 
@@ -746,6 +855,10 @@ PyTorch Geometric
 `PyTorch Geometric <https://pytorch-geometric.readthedocs.io/en/latest/>`__ (also known as ``PyG`` or ``torch_geometric``) is a library built upon PyTorch to easily write and train Graph Neural Networks (GNNs).
 Assuming you already have a working PyTorch installation (see above), install instructions for the ``torch_geometric`` suite of libraries on Frontier are provided below:
 
+.. warning::
+
+   This has not been tested for newer versions of ROCm.
+
 .. code-block:: bash
 
    # Load modules
@@ -774,6 +887,10 @@ Flash Attention
 
 In addition to PyTorch's internal implementation of FlashAttention, some users may find it beneficial to build the external, `standalone version of FlashAttention <https://github.com/ROCm/flash-attention>`__.
 To install the ``flash-attn`` library on Frontier:
+
+.. warning::
+
+   This has not been tested for newer versions of ROCm.
 
 .. code-block:: bash
 
@@ -808,6 +925,7 @@ To install the ``flash-attn`` library on Frontier:
 
    # Install flash-attn
    pip install dist/*.whl
+
 
 .. note::
    For details on the differences between the Triton and CK backends, please see the README of the `Flash Attention ROCm fork <https://github.com/ROCm/flash-attention>`__.
