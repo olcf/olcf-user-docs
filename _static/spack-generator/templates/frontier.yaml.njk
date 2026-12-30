@@ -1,4 +1,4 @@
-# System: {{ system.label }}, toolchain: {{ toolchain.label }}, gpu: {{ gpu.label }}
+# Env ID: {{ system.label.toLowerCase() }}@{{ toolchain.label }}{% if gpu.value != "none"%}+gpu{% endif %}_gcc-{{ versions.gcc }}{% if versions.rocm %}_rocm-{{ versions.rocm }}{% endif %}_cray-mpich-{{ versions.mpi }}
 
 spack:
   specs:
@@ -17,6 +17,7 @@ spack:
     - matrix:
       - []
       - - "%{% if toolchain.value == "amd" %}amd_t{% else %}gcc_t{% endif %}"
+      - - target:=zen3
 ################################################################################
     override:
       packages:
@@ -94,6 +95,8 @@ spack:
       source: false
   packages:
     all:
+      require:
+      - target=:zen3
       prefer:
       - +fortran
       - +mpi

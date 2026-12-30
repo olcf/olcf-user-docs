@@ -32,7 +32,7 @@ Install Spack on a filesystem that is accessible from compute nodes and has suff
 
 .. code-block:: bash
 
-   $ git clone --depth=2 --branch=releases/v1.2.2 https://github.com/spack/spack.git ~/spack
+   $ git clone --depth=2 --branch=releases/v1.2 https://github.com/spack/spack.git ~/spack
    $ source ~/spack/share/spack/setup-env.sh
 
 Check that it works:
@@ -111,6 +111,12 @@ Environments created with the OLCF Environment Generator already include the cor
    $ spack env activate ~/test_env
    $ spack containerize > myenv.def       # print the container definition
    $ apptainer build myenv.sif myenv.def  # build the image
+
+.. note::
+
+   The package repositories in the Spack container may not be up-to-date.
+   This can cause the container build to fail with errors about unknown versions.
+   You can fix this by adding ``spack -e . repo update builtin nccs`` after ``. /opt/spack/share/spack/setup-env.sh`` in the Apptainer definition file.
 
 Spack Basics
 ============

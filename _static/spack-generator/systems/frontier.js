@@ -52,7 +52,7 @@ export default {
       key: "mpiVersion",
       label: "Cray MPICH",
       choices: ({ gcc, rocm }, { toolchain, gpu }) =>
-        toolchain === "gnu" ? AVAILABLE_MPI.gcc[gcc] : AVAILABLE_MPI.rocm[rocm],
+        toolchain === "gnu" && gpu == "none" ? AVAILABLE_MPI.gcc[gcc] : AVAILABLE_MPI.rocm[rocm],
     }
   ],
 
